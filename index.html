@@ -3,79 +3,277 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>EnglishLearn — Master English</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<title>English Edge — Master English</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --rose:#C8456A;--rose-light:#FBEAF0;--rose-mid:#EFA4BA;--rose-dark:#8C2B47;
-  --teal:#1B7A6F;--teal-light:#E2F5F3;
-  --blue:#1E5FA8;--blue-light:#E5F0FB;
-  --amber:#B86A0F;--amber-light:#FDF0DC;
-  --violet:#5B3EA8;--violet-light:#EEE9FF;
-  --green:#2D7A3A;--green-light:#E5F5E8;
-  --red:#A02828;--red-light:#FDEAEA;
-  --gold:#C9A84C;--gold-light:#FDF5E0;
-  --bg:#FDF5F8;--bg2:#FFFFFF;--bg3:#F5EFF2;
-  --border:#EDE5E9;--border2:#DDD0D5;
-  --text:#1A1218;--text2:#6B5860;--text3:#9A8890;
+  --rose:#E8446A;--rose-light:rgba(232,68,106,.12);--rose-mid:rgba(232,68,106,.45);--rose-dark:#FF8FAC;
+  --teal:#2DD4BF;--teal-light:rgba(45,212,191,.12);
+  --blue:#5EA8FF;--blue-light:rgba(94,168,255,.12);
+  --amber:#F0B429;--amber-light:rgba(240,180,41,.12);
+  --violet:#A78BFA;--violet-light:rgba(167,139,250,.12);
+  --green:#4ADE80;--green-light:rgba(74,222,128,.12);
+  --red:#F87171;--red-light:rgba(248,113,113,.12);
+  --gold:#FBBF24;--gold-light:rgba(251,191,36,.12);
+  --bg:#0F0F14;--bg2:#1A1A23;--bg3:#22222E;
+  --border:#2A2A38;--border2:#3A3A4D;
+  --text:#F5F5F7;--text2:#9B9BAE;--text3:#6E6E80;
   --radius:10px;--radius-sm:7px;--radius-lg:16px;
-  --shadow:0 1px 5px rgba(0,0,0,.05),0 4px 18px rgba(0,0,0,.04);
-  --shadow-hover:0 4px 14px rgba(0,0,0,.09),0 10px 28px rgba(0,0,0,.06);
-  --timer-ring:#C8456A;
+  --shadow:0 1px 5px rgba(0,0,0,.3),0 4px 18px rgba(0,0,0,.28);
+  --shadow-hover:0 4px 14px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.38);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --timer-ring:#E8446A;
+  --overlay-dim:rgba(0,0,0,.55);
+  --scrollbar-thumb:#3A3A4D;
+  color-scheme:dark;
 }
+
+/* ══ LIGHT THEME ══ */
+[data-theme="light"]{
+  --rose:#E8446A;--rose-light:rgba(232,68,106,.09);--rose-mid:rgba(232,68,106,.4);--rose-dark:#C8264C;
+  --teal:#0D9C8A;--teal-light:rgba(13,156,138,.10);
+  --blue:#2D6FE0;--blue-light:rgba(45,111,224,.10);
+  --amber:#B5790A;--amber-light:rgba(181,121,10,.10);
+  --violet:#7C5CE0;--violet-light:rgba(124,92,224,.10);
+  --green:#19A05A;--green-light:rgba(25,160,90,.10);
+  --red:#D6453F;--red-light:rgba(214,69,63,.10);
+  --gold:#B8860B;--gold-light:rgba(184,134,11,.10);
+  --bg:#F7F6F8;--bg2:#FFFFFF;--bg3:#F0EEF3;
+  --border:#E4E1EA;--border2:#D2CEDC;
+  --text:#1B1A22;--text2:#6B6878;--text3:#9C98A8;
+  --shadow:0 1px 4px rgba(40,30,60,.06),0 4px 16px rgba(40,30,60,.05);
+  --shadow-hover:0 4px 12px rgba(40,30,60,.08),0 10px 26px rgba(40,30,60,.08);
+  --timer-ring:#E8446A;
+  --overlay-dim:rgba(20,15,30,.35);
+  --scrollbar-thumb:#D2CEDC;
+  color-scheme:light;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:'DM Sans',sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
   background:var(--bg);
   background-image:
-    radial-gradient(ellipse at 10% 0%,rgba(200,69,106,.10) 0%,transparent 55%),
-    radial-gradient(ellipse at 90% 100%,rgba(91,62,168,.09) 0%,transparent 55%),
-    radial-gradient(ellipse at 50% 50%,rgba(255,240,248,.6) 0%,transparent 80%);
+    radial-gradient(ellipse at 10% 0%,rgba(232,68,106,.10) 0%,transparent 55%),
+    radial-gradient(ellipse at 90% 100%,rgba(167,139,250,.07) 0%,transparent 55%),
+    radial-gradient(ellipse at 50% 50%,rgba(176,32,80,.06) 0%,transparent 80%);
+  background-attachment:fixed;
   min-height:100vh;
   color:var(--text);font-size:14px;line-height:1.6;
+  transition:background-color .35s var(--ease),color .35s var(--ease);
 }
-button,input,select,textarea{font-family:'DM Sans',sans-serif}
+[data-theme="light"] body{
+  background-image:
+    radial-gradient(ellipse at 10% 0%,rgba(232,68,106,.06) 0%,transparent 55%),
+    radial-gradient(ellipse at 90% 100%,rgba(124,92,224,.05) 0%,transparent 55%),
+    radial-gradient(ellipse at 50% 50%,rgba(232,68,106,.04) 0%,transparent 80%);
+}
+button,input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+*{transition:border-color .25s var(--ease),background-color .25s var(--ease),box-shadow .25s var(--ease)}
 
-/* ── NAV ── */
-nav{
-  background:rgba(255,250,252,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);padding:0 1.5rem;
-  display:flex;align-items:center;justify-content:space-between;
-  height:56px;position:sticky;top:0;z-index:300;
+/* ══ THEME TOGGLE SWITCH ══ */
+.theme-toggle{
+  display:flex;align-items:center;
+  background:var(--bg3);border:1px solid var(--border);border-radius:99px;
+  padding:3px;cursor:pointer;width:52px;height:28px;position:relative;flex-shrink:0;
 }
-.logo{
-  font-family:'Playfair Display',serif;font-size:18px;font-weight:500;
-  display:flex;align-items:center;gap:8px;cursor:pointer;letter-spacing:.01em;
-  color:var(--text);text-decoration:none;
+.theme-toggle .tt-knob{
+  position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),#B02050);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;
+  transition:transform .32s var(--ease),background .32s var(--ease);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
 }
-.logo .accent{color:var(--rose)}
+[data-theme="light"] .theme-toggle .tt-knob{transform:translateX(22px);background:linear-gradient(135deg,#FFC857,#E8446A)}
+.theme-toggle .tt-icon{font-size:11px;width:13px;text-align:center;color:var(--text3)}
+.theme-toggle .tt-icon.tt-sun{margin-left:3px}
+.theme-toggle .tt-icon.tt-moon{margin-right:3px;margin-left:auto}
+
+/* ══ SIDEBAR LAYOUT ══ */
+:root{--sb-width:234px}
+
+/* Body becomes flex row */
+body{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  width:var(--sb-width);min-width:var(--sb-width);
+  background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;height:100vh;z-index:400;
+  overflow-y:auto;overflow-x:hidden;
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+}
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:2px}
+
+/* Logo area */
+.sb-logo-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:18px 16px 14px;border-bottom:1px solid var(--border);
+}
+.sb-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:17px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
+}
+.sb-logo .accent{color:var(--rose)}
 .logo-icon{
-  width:32px;height:32px;border-radius:9px;
-  background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--rose),#B02050);
+  box-shadow:0 0 14px rgba(232,68,106,.45);
   display:flex;align-items:center;justify-content:center;
-  font-size:16px;color:#fff;font-weight:600;
+  font-size:16px;color:#fff;font-weight:700;
 }
-.nav-links{display:flex;gap:2px;flex-wrap:wrap}
-.nav-btn{
-  background:none;border:none;padding:6px 13px;border-radius:var(--radius-sm);
-  font-size:13px;cursor:pointer;color:var(--text2);
-  transition:background .18s,color .18s,transform .1s;font-weight:400;letter-spacing:.01em;
+
+/* User mini-card */
+.sb-user{
+  margin:10px 10px 6px;border-radius:var(--radius);
+  background:var(--bg3);border:1px solid var(--border);
+  padding:10px 12px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;transition:background .18s;
 }
-.nav-btn:hover{background:var(--bg3);color:var(--text)}
-.nav-btn.active{background:var(--rose-light);color:var(--rose-dark);font-weight:600}
-.nav-btn:active{transform:scale(.96)}
-.nav-right{display:flex;align-items:center;gap:8px}
+.sb-user:hover{background:rgba(232,68,106,.08);border-color:var(--rose-mid)}
+.sb-avatar{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--rose),#B02050);
+  border:2px solid var(--rose-mid);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#fff;font-weight:700;
+}
+.sb-user-info{flex:1;min-width:0}
+.sb-user-name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user-stats{display:flex;gap:7px;margin-top:2px}
+.sb-stat-chip{font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:600}
+.sb-stat-chip.fire{color:var(--amber)}
+.sb-stat-chip.xp{color:var(--violet)}
+
+/* Section label */
+.sb-section{
+  font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text3);padding:14px 16px 5px;
+}
+
+/* Nav item */
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px 8px 14px;margin:1px 8px;border-radius:var(--radius-sm);
+  font-size:13px;font-weight:500;color:var(--text2);
+  cursor:pointer;transition:background .15s,color .15s,border-left-color .15s;
+  border:none;background:none;text-align:left;width:calc(100% - 16px);
+  position:relative;
+}
+.sb-item:hover{background:var(--bg3);color:var(--text)}
+.sb-item.active{
+  background:var(--rose-light);color:var(--rose-dark);font-weight:600;
+}
+.sb-item.active::before{
+  content:'';position:absolute;left:-6px;top:50%;transform:translateY(-50%);
+  width:3px;height:60%;background:var(--rose);border-radius:0 3px 3px 0;
+}
+.sb-item-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.sb-item-label{flex:1}
+.sb-badge{
+  font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  background:var(--rose);color:#fff;border-radius:20px;
+  padding:1px 7px;min-width:20px;text-align:center;
+}
+.sb-badge.amber{background:var(--amber);color:#111}
+.sb-badge.violet{background:var(--violet);color:#fff}
+
+/* Level pills under Level Practice */
+.sb-level-pills{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:5px;
+  padding:2px 12px 8px 14px;margin:0 8px;
+}
+.sb-level-pill{
+  border:1px solid var(--border);background:var(--bg3);color:var(--text2);
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;
+  padding:4px 0;border-radius:6px;cursor:pointer;text-align:center;
+  transition:background .15s,color .15s,border-color .15s,transform .1s;
+}
+.sb-level-pill:hover{background:var(--rose-light);color:var(--rose-dark);border-color:var(--rose-mid);transform:translateY(-1px)}
+.sb-level-pill:active{transform:scale(.94)}
+
+.sb-divider{height:1px;background:var(--border);margin:8px 14px}
+
+/* Sign-in / profile button at bottom */
+.sb-bottom{
+  margin-top:auto;padding:10px 10px 14px;border-top:1px solid var(--border);
+}
+.sb-sign-in-btn{
+  width:100%;background:var(--rose);color:#fff;border:none;
+  padding:9px 16px;border-radius:var(--radius-sm);font-size:13px;
+  font-weight:600;cursor:pointer;transition:background .18s;
+}
+.sb-sign-in-btn:hover{background:var(--rose-dark)}
+.sb-sign-out-btn{
+  width:100%;background:transparent;color:var(--text3);border:1px solid var(--border);
+  padding:8px 16px;border-radius:var(--radius-sm);font-size:12px;
+  font-weight:500;cursor:pointer;transition:background .18s,color .18s;
+}
+.sb-sign-out-btn:hover{background:var(--bg3);color:var(--red)}
+
+/* ── MAIN AREA ── */
+#main-wrap{
+  margin-left:var(--sb-width);flex:1;min-width:0;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+
+/* ── TOPBAR (mobile only) ── */
+#topbar{
+  display:none;
+  background:rgba(15,15,20,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 1rem;height:52px;
+  align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:300;
+}
+.tb-logo{
+  font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;
+  cursor:pointer;color:var(--text);
+}
+.tb-logo .accent{color:var(--rose)}
+.hamburger{
+  background:none;border:none;cursor:pointer;
+  padding:6px;color:var(--text2);font-size:20px;
+}
+
+/* ── SIDEBAR OVERLAY (mobile) ── */
+#sb-overlay{
+  display:none;position:fixed;inset:0;background:var(--overlay-dim);z-index:390;
+}
+#sb-overlay.show{display:block}
+
+/* ── NAV (old top nav — hidden) ── */
+nav{display:none}
+.mobile-nav{display:none!important}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  #main-wrap{margin-left:0}
+  #topbar{display:flex}
+}
+
+/* ── LOGIN BUTTON / USER PILL (kept for modal, hidden from DOM display) ── */
+.login-btn{display:none}
+.user-pill{display:none!important}
+.nav-right{display:none}
+.logo{display:none}
+.nav-links{display:none}
 
 /* ── LOGIN BUTTON / USER PILL ── */
 .login-btn{
   background:var(--rose);color:#fff;border:none;padding:7px 18px;
   border-radius:20px;font-size:13px;cursor:pointer;font-weight:500;
   transition:background .18s,transform .1s,box-shadow .18s;
-  box-shadow:0 2px 8px rgba(200,69,106,.28);
+  box-shadow:0 2px 8px rgba(232,68,106,.28);
   white-space:nowrap;
 }
-.login-btn:hover{background:var(--rose-dark);box-shadow:0 4px 14px rgba(200,69,106,.38)}
+.login-btn:hover{background:var(--rose-dark);box-shadow:0 4px 14px rgba(232,68,106,.38)}
 .login-btn:active{transform:scale(.97)}
 .user-pill{
   display:none;align-items:center;gap:8px;
@@ -83,7 +281,7 @@ nav{
   border-radius:24px;padding:5px 14px 5px 6px;cursor:pointer;
   transition:background .18s;
 }
-.user-pill:hover{background:#f5d9e5}
+.user-pill:hover{background:rgba(232,68,106,.22)}
 .user-avatar{
   width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-dark));
   display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:600;
@@ -91,28 +289,28 @@ nav{
 .user-pill-info{font-size:12px;color:var(--rose-dark)}
 .user-pill-name{font-weight:600;font-size:13px}
 .user-pill-stats{display:flex;gap:8px;font-size:11px;color:var(--text2)}
-.streak-badge{color:var(--amber);font-weight:600}
-.xp-badge{color:var(--violet);font-weight:600}
+.streak-badge{color:var(--amber);font-weight:600;font-family:'JetBrains Mono',monospace}
+.xp-badge{color:var(--violet);font-weight:600;font-family:'JetBrains Mono',monospace}
 .user-pill.show{display:flex}
 
 /* ── LOGIN MODAL ── */
 .modal-overlay{
-  position:fixed;inset:0;background:rgba(10,5,8,.45);
+  position:fixed;inset:0;background:var(--overlay-dim);
   z-index:500;display:none;align-items:flex-start;justify-content:flex-end;
   padding:64px 1.5rem 0;
 }
 .modal-overlay.show{display:flex}
 .login-modal{
-  background:#fff;border-radius:var(--radius-lg);width:100%;max-width:380px;
-  box-shadow:0 12px 48px rgba(0,0,0,.14),0 3px 10px rgba(0,0,0,.08);
+  background:var(--bg2);border-radius:var(--radius-lg);width:100%;max-width:380px;
+  box-shadow:0 12px 48px rgba(0,0,0,.45),0 3px 10px rgba(0,0,0,.35);
   overflow:hidden;animation:slideDown .2s ease both;
 }
 @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 .modal-header{
-  background:linear-gradient(135deg,var(--rose-light),#f0eeff);
+  background:linear-gradient(135deg,var(--rose-light),var(--violet-light));
   padding:1.5rem 1.75rem 1.25rem;border-bottom:1px solid var(--border);text-align:center;
 }
-.modal-header h2{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:.25rem}
+.modal-header h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;margin-bottom:.25rem}
 .modal-header p{font-size:.8rem;color:var(--text2)}
 .modal-tabs{display:flex;border-bottom:1px solid var(--border)}
 .modal-tab{
@@ -128,10 +326,10 @@ nav{
 .field label{display:block;font-size:.78rem;font-weight:600;margin-bottom:.35rem;color:var(--text2)}
 .field input{
   width:100%;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:9px;
-  font-size:.875rem;outline:none;background:#fafafa;color:var(--text);
+  font-size:.875rem;outline:none;background:var(--bg3);color:var(--text);
   transition:border-color .2s,background .2s;
 }
-.field input:focus{border-color:var(--rose-mid);background:#fff}
+.field input:focus{border-color:var(--rose-mid);background:var(--bg2)}
 .btn-submit{
   width:100%;padding:.75rem;background:var(--rose);color:#fff;border:none;
   border-radius:10px;font-size:.875rem;font-weight:600;cursor:pointer;
@@ -143,14 +341,14 @@ nav{
 
 /* ── SETTINGS MODAL ── */
 .settings-overlay{
-  position:fixed;inset:0;background:rgba(10,5,8,.45);
+  position:fixed;inset:0;background:var(--overlay-dim);
   z-index:500;display:none;align-items:center;justify-content:center;
   padding:1rem;
 }
 .settings-overlay.show{display:flex}
 .settings-modal{
-  background:#fff;border-radius:var(--radius-lg);width:100%;max-width:380px;
-  box-shadow:0 12px 48px rgba(0,0,0,.14);overflow:hidden;
+  background:var(--bg2);border-radius:var(--radius-lg);width:100%;max-width:380px;
+  box-shadow:0 12px 48px rgba(0,0,0,.45);overflow:hidden;
   animation:slideDown .2s ease both;
 }
 .settings-header{
@@ -182,13 +380,15 @@ nav{
 .btn-close:hover{background:var(--bg3);color:var(--text)}
 
 /* ── PAGES ── */
-.page{display:none;padding:1.75rem 1.5rem;max-width:1100px;margin:0 auto;animation:fadeUp .28s ease both}
+#pages-wrap{flex:1;overflow-y:auto;overflow-x:hidden}
+.page{display:none;padding:1.75rem 1.5rem;max-width:1080px;margin:0 auto;animation:fadeUp .28s ease both}
 .page.active{display:block}
+@media(max-width:600px){.page{padding:1.1rem 1rem}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
 /* ── HERO ── */
 .hero{
-  background:linear-gradient(135deg,#fff 0%,#fdf0f8 55%,#f0ecff 100%);
+  background:linear-gradient(135deg,var(--bg2) 0%,rgba(232,68,106,.08) 55%,rgba(167,139,250,.06) 100%);
   border-radius:var(--radius-lg);border:1px solid var(--border);
   padding:3rem 2rem;text-align:center;margin-bottom:1.75rem;
   position:relative;overflow:hidden;
@@ -196,16 +396,16 @@ nav{
 .hero::before{
   content:'';position:absolute;top:-60px;right:-60px;
   width:260px;height:260px;border-radius:50%;
-  background:radial-gradient(circle,rgba(200,69,106,.10),transparent 70%);pointer-events:none;
+  background:radial-gradient(circle,rgba(232,68,106,.10),transparent 70%);pointer-events:none;
 }
 .hero::after{
   content:'';position:absolute;bottom:-40px;left:-40px;
   width:200px;height:200px;border-radius:50%;
-  background:radial-gradient(circle,rgba(91,62,168,.08),transparent 70%);pointer-events:none;
+  background:radial-gradient(circle,rgba(167,139,250,.08),transparent 70%);pointer-events:none;
 }
 .hero-icon{font-size:54px;display:block;margin-bottom:.75rem;animation:float 3.5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.hero h1{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:600;margin-bottom:.6rem;letter-spacing:-.02em}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.2rem;font-weight:800;margin-bottom:.6rem;letter-spacing:-.03em}
 .hero h1 em{color:var(--rose);font-style:italic}
 .hero p{color:var(--text2);font-size:15px;max-width:520px;margin:0 auto 1.5rem;line-height:1.75}
 .hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -215,12 +415,12 @@ nav{
   background:var(--rose);color:#fff;border:none;padding:10px 26px;
   border-radius:var(--radius-sm);font-size:13px;cursor:pointer;font-weight:500;
   transition:background .18s,transform .1s,box-shadow .18s;
-  box-shadow:0 2px 8px rgba(200,69,106,.26);
+  box-shadow:0 2px 8px rgba(232,68,106,.26);
 }
-.btn-primary:hover{background:var(--rose-dark);box-shadow:0 4px 14px rgba(200,69,106,.38)}
+.btn-primary:hover{background:var(--rose-dark);box-shadow:0 4px 14px rgba(232,68,106,.38)}
 .btn-primary:active{transform:scale(.97)}
 .btn-outline{
-  background:#fff;border:1.5px solid var(--border2);padding:10px 22px;
+  background:var(--bg2);border:1.5px solid var(--border2);padding:10px 22px;
   border-radius:var(--radius-sm);font-size:13px;cursor:pointer;color:var(--text);
   transition:background .18s,border-color .18s,transform .1s;
 }
@@ -230,21 +430,21 @@ nav{
 /* ── STATS ROW ── */
 .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:1.75rem}
 .stat{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   padding:1rem;text-align:center;transition:transform .18s,box-shadow .18s;
 }
 .stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.stat .num{font-size:26px;font-weight:600}
+.stat .num{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700}
 .stat .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.04em;text-transform:uppercase}
 
 /* ── SECTION TITLE ── */
-.section-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:500;margin-bottom:1rem;letter-spacing:-.01em}
+.section-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:1rem;letter-spacing:-.02em}
 .section-sub{font-size:12px;color:var(--text2);margin-bottom:1rem;margin-top:-.5rem}
 
 /* ── CARDS GRID ── */
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:1.75rem}
 .card{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:1.25rem;cursor:pointer;
   transition:border-color .2s,transform .18s,box-shadow .18s;
 }
@@ -259,17 +459,17 @@ nav{
 .badge.starter{background:var(--teal-light);color:var(--teal)}
 .badge.a1{background:var(--blue-light);color:var(--blue)}
 .badge.a2{background:var(--amber-light);color:var(--amber)}
-.badge.b1{background:#FFF0EB;color:#B84A0F}
+.badge.b1{background:rgba(240,148,77,.12);color:#F0944D}
 .badge.b2{background:var(--violet-light);color:var(--violet)}
 .badge.c1{background:var(--red-light);color:var(--red)}
-.badge.c2{background:var(--gold-light);color:#8A6800}
+.badge.c2{background:var(--gold-light);color:var(--gold)}
 .badge.pink{background:var(--rose-light);color:var(--rose-dark)}
 .badge.green{background:var(--green-light);color:var(--green)}
 
 /* ── TAB BUTTONS ── */
 .tab-row{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
 .tab-btn{
-  border:1px solid var(--border);background:#fff;padding:6px 15px;
+  border:1px solid var(--border);background:var(--bg2);padding:6px 15px;
   border-radius:20px;font-size:12px;cursor:pointer;color:var(--text2);
   transition:background .15s,border-color .15s,color .15s,transform .1s;font-weight:400;
 }
@@ -279,7 +479,7 @@ nav{
 
 /* ── LESSON ROW ── */
 .lesson-row{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   padding:.9rem 1.1rem;display:flex;align-items:center;gap:14px;
   margin-bottom:8px;cursor:pointer;
   transition:border-color .2s,transform .15s,box-shadow .15s;
@@ -296,29 +496,29 @@ nav{
 .lesson-info p{font-size:11px;color:var(--text2)}
 .lesson-status{font-size:12px;color:var(--text3)}
 .lesson-status.done{color:var(--green)}
-.progress-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;margin-top:1.25rem}
+.progress-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;margin-top:1.25rem}
 .progress-bar{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:.4rem}
 .progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--rose),var(--rose-dark));transition:width .6s cubic-bezier(.4,0,.2,1)}
 
 /* ── ALPHABET ── */
 .alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:7px;margin-bottom:1.5rem}
 .alpha-cell{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   padding:.75rem .4rem;text-align:center;cursor:pointer;
   transition:background .15s,border-color .15s,transform .18s;
 }
 .alpha-cell:hover{background:var(--rose-light);border-color:var(--rose-mid);transform:scale(1.1)}
 .alpha-cell:active{transform:scale(1.03)}
-.alpha-cell .letter{font-size:24px;font-weight:700;display:block;margin-bottom:2px;line-height:1.1;font-family:'Playfair Display',serif}
+.alpha-cell .letter{font-size:24px;font-weight:700;display:block;margin-bottom:2px;line-height:1.1;font-family:'Plus Jakarta Sans',sans-serif}
 .alpha-cell .phonetic{font-size:9.5px;color:var(--text2)}
 .alpha-cell .example{font-size:9px;color:var(--rose-dark);font-weight:500}
 .alpha-detail{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:1.5rem;margin-top:1rem;display:none;animation:fadeUp .2s ease;
 }
 .alpha-detail.show{display:block}
-.alpha-big{font-family:'Playfair Display',serif;font-size:72px;font-weight:700;color:var(--rose);line-height:1}
-.alpha-upper{font-size:40px;color:var(--rose-dark);margin-left:8px;font-family:'Playfair Display',serif}
+.alpha-big{font-family:'Plus Jakarta Sans',sans-serif;font-size:72px;font-weight:700;color:var(--rose);line-height:1}
+.alpha-upper{font-size:40px;color:var(--rose-dark);margin-left:8px;font-family:'Plus Jakarta Sans',sans-serif}
 .alpha-ipa{font-size:18px;color:var(--text2);margin-top:.5rem;font-style:italic}
 .alpha-word{margin-top:1rem}
 .alpha-word .word{font-size:20px;font-weight:600}
@@ -326,7 +526,7 @@ nav{
 
 /* ── GRAMMAR CARDS ── */
 .grammar-card{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:1.25rem 1.5rem;margin-bottom:10px;cursor:pointer;
   transition:border-color .2s,box-shadow .2s,transform .15s;
 }
@@ -346,20 +546,20 @@ nav{
 }
 .vocab-search{
   flex:1;min-width:180px;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:9px;
-  font-size:.875rem;outline:none;background:#fff;
+  font-size:.875rem;outline:none;background:var(--bg2);
   transition:border-color .2s;
 }
 .vocab-search:focus{border-color:var(--rose-mid)}
 .sort-btns{display:flex;gap:5px}
 .sort-btn{
-  border:1px solid var(--border);background:#fff;padding:5px 12px;
+  border:1px solid var(--border);background:var(--bg2);padding:5px 12px;
   border-radius:20px;font-size:11px;cursor:pointer;color:var(--text2);
   transition:all .15s;white-space:nowrap;
 }
 .sort-btn:hover{background:var(--bg3);color:var(--text)}
-.sort-btn.active{background:var(--violet-light);border-color:#c0b2e8;color:var(--violet);font-weight:600}
+.sort-btn.active{background:var(--violet-light);border-color:rgba(167,139,250,.4);color:var(--violet);font-weight:600}
 .vocab-entry{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:flex-start;
   margin-bottom:7px;transition:border-color .2s,transform .15s;
 }
@@ -375,12 +575,12 @@ nav{
 /* ── QUIZ ── */
 .quiz-wrap{max-width:560px;margin:0 auto}
 .quiz-card{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:2rem;text-align:center;margin-bottom:1.25rem;
   box-shadow:var(--shadow);
 }
 .quiz-char{
-  font-family:'Playfair Display',serif;font-size:52px;font-weight:600;color:var(--rose);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:52px;font-weight:600;color:var(--rose);
   display:block;margin:.5rem 0;line-height:1.1;
   transition:transform .15s;
 }
@@ -390,7 +590,7 @@ nav{
 .quiz-sub{font-size:12px;color:var(--rose-dark);font-weight:500;margin-bottom:.75rem;font-style:italic}
 .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:1rem}
 .quiz-opt{
-  background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--radius);
   padding:.75rem .5rem;font-size:13px;cursor:pointer;color:var(--text);
   transition:all .18s;font-weight:500;
 }
@@ -400,28 +600,28 @@ nav{
 .quiz-feedback{font-size:14px;font-weight:600;margin-top:.75rem;min-height:22px;transition:opacity .2s}
 .quiz-stats-bar{
   display:flex;justify-content:space-around;
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   padding:.75rem 1rem;margin-bottom:1rem;
 }
 .q-stat{text-align:center}
-.q-stat .q-val{font-size:20px;font-weight:700}
+.q-stat .q-val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700}
 .q-stat .q-key{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em}
 .level-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
 .level-btn{
-  border:1px solid var(--border);background:#fff;padding:6px 14px;
+  border:1px solid var(--border);background:var(--bg2);padding:6px 14px;
   border-radius:20px;font-size:12px;cursor:pointer;color:var(--text2);
   transition:all .15s;font-weight:500;
 }
 .level-btn.active-starter{background:var(--teal-light);border-color:var(--teal);color:var(--teal)}
 .level-btn.active-a1{background:var(--blue-light);border-color:var(--blue);color:var(--blue)}
 .level-btn.active-a2{background:var(--amber-light);border-color:var(--amber);color:var(--amber)}
-.level-btn.active-b1{background:#FFF0EB;border-color:#d96010;color:#B84A0F}
+.level-btn.active-b1{background:rgba(240,148,77,.12);border-color:rgba(240,148,77,.5);color:#F0944D}
 .level-btn.active-b2{background:var(--violet-light);border-color:var(--violet);color:var(--violet)}
 .level-btn.active-c1{background:var(--red-light);border-color:var(--red);color:var(--red)}
-.level-btn.active-c2{background:var(--gold-light);border-color:#B8960A;color:#8A6800}
+.level-btn.active-c2{background:var(--gold-light);border-color:rgba(251,191,36,.5);color:var(--gold)}
 .level-btn.active-all{background:var(--rose-light);border-color:var(--rose-mid);color:var(--rose-dark)}
 .quiz-type-btn{
-  border:1px solid var(--border);background:#fff;padding:6px 14px;
+  border:1px solid var(--border);background:var(--bg2);padding:6px 14px;
   border-radius:20px;font-size:12px;cursor:pointer;color:var(--text2);
   transition:all .15s;
 }
@@ -430,7 +630,7 @@ nav{
 /* ── DASHBOARD ── */
 .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.25rem}
 @media(max-width:680px){.dashboard-grid{grid-template-columns:1fr}}
-.dash-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.dash-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
 .dash-card h3{font-size:14px;font-weight:600;margin-bottom:.9rem;display:flex;align-items:center;gap:7px}
 .dash-card h3 .icon{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px}
 .icon-rose{background:var(--rose-light)}
@@ -440,19 +640,19 @@ nav{
 
 /* ── TIMER ── */
 .timer-section{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:1.5rem;margin-bottom:1.25rem;
 }
 .timer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
-.timer-header h2{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:500}
+.timer-header h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:500}
 .timer-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
 .timer-mode-btn{
-  border:1.5px solid var(--border);background:#fff;padding:7px 16px;
+  border:1.5px solid var(--border);background:var(--bg2);padding:7px 16px;
   border-radius:22px;font-size:12px;cursor:pointer;color:var(--text2);
   transition:all .18s;font-weight:500;
 }
 .timer-mode-btn:hover{background:var(--bg3);border-color:var(--border2)}
-.timer-mode-btn.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 2px 10px rgba(200,69,106,.3)}
+.timer-mode-btn.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 2px 10px rgba(232,68,106,.3)}
 .timer-body{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
 .timer-ring-wrap{position:relative;width:200px;height:200px}
 .timer-svg{transform:rotate(-90deg)}
@@ -463,16 +663,16 @@ nav{
   position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
 }
-.timer-time{font-size:2.8rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.timer-time{font-family:'JetBrains Mono',monospace;font-size:2.8rem;font-weight:700;letter-spacing:-.04em;line-height:1}
 .timer-mode-label{font-size:11px;color:var(--text2);margin-top:3px;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
 .timer-controls{display:flex;gap:12px;align-items:center}
 .timer-start{
   background:var(--rose);color:#fff;border:none;padding:12px 36px;
   border-radius:28px;font-size:14px;font-weight:600;cursor:pointer;
-  box-shadow:0 3px 12px rgba(200,69,106,.35);transition:all .2s;
+  box-shadow:0 3px 12px rgba(232,68,106,.35);transition:all .2s;
   min-width:120px;
 }
-.timer-start:hover{background:var(--rose-dark);transform:translateY(-2px);box-shadow:0 5px 18px rgba(200,69,106,.4)}
+.timer-start:hover{background:var(--rose-dark);transform:translateY(-2px);box-shadow:0 5px 18px rgba(232,68,106,.4)}
 .timer-start:active{transform:translateY(0)}
 .timer-reset{
   background:none;border:1.5px solid var(--border2);color:var(--text2);
@@ -481,12 +681,12 @@ nav{
 }
 .timer-reset:hover{background:var(--bg3);border-color:var(--text3)}
 .settings-gear{
-  background:var(--violet-light);border:1px solid #c0b2e8;color:var(--violet);
+  background:var(--violet-light);border:1px solid rgba(167,139,250,.4);color:var(--violet);
   padding:8px 14px;border-radius:20px;font-size:12px;cursor:pointer;
   display:flex;align-items:center;gap:6px;font-weight:500;
   transition:all .18s;
 }
-.settings-gear:hover{background:#e0d8ff;box-shadow:0 2px 8px rgba(91,62,168,.15)}
+.settings-gear:hover{background:rgba(167,139,250,.22);box-shadow:0 2px 8px rgba(167,139,250,.15)}
 .timer-sessions{display:flex;gap:5px;margin-top:.5rem}
 .session-dot{
   width:10px;height:10px;border-radius:50%;background:var(--border2);
@@ -519,46 +719,46 @@ nav{
   border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:1.5rem;margin-bottom:1.75rem;
 }
-.level-detect-wrap h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.5rem}
+.level-detect-wrap h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;margin-bottom:.5rem}
 .level-detect-wrap p{font-size:12.5px;color:var(--text2);margin-bottom:1rem}
 .level-selector{display:flex;gap:7px;flex-wrap:wrap}
 .level-sel-btn{
-  border:1.5px solid var(--border2);background:#fff;padding:8px 16px;
+  border:1.5px solid var(--border2);background:var(--bg2);padding:8px 16px;
   border-radius:22px;font-size:12px;cursor:pointer;color:var(--text);
   transition:all .18s;font-weight:500;
 }
-.level-sel-btn:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
-.level-sel-btn.selected{box-shadow:0 3px 12px rgba(0,0,0,.12)}
+.level-sel-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.level-sel-btn.selected{box-shadow:var(--shadow-hover)}
 .level-sel-btn.starter-sel.selected{background:var(--teal-light);border-color:var(--teal);color:var(--teal)}
 .level-sel-btn.a1-sel.selected{background:var(--blue-light);border-color:var(--blue);color:var(--blue)}
 .level-sel-btn.a2-sel.selected{background:var(--amber-light);border-color:var(--amber);color:var(--amber)}
-.level-sel-btn.b1-sel.selected{background:#FFF0EB;border-color:#d96010;color:#B84A0F}
+.level-sel-btn.b1-sel.selected{background:rgba(240,148,77,.12);border-color:rgba(240,148,77,.5);color:#D9692E}
 .level-sel-btn.b2-sel.selected{background:var(--violet-light);border-color:var(--violet);color:var(--violet)}
 .level-sel-btn.c1-sel.selected{background:var(--red-light);border-color:var(--red);color:var(--red)}
-.level-sel-btn.c2-sel.selected{background:var(--gold-light);border-color:#B8960A;color:#8A6800}
+.level-sel-btn.c2-sel.selected{background:var(--gold-light);border-color:rgba(251,191,36,.5);color:var(--gold)}
 
 /* ── ASSESSMENT QUIZ ── */
 .assessment-modal{
-  position:fixed;inset:0;background:rgba(10,5,8,.5);
+  position:fixed;inset:0;background:var(--overlay-dim);
   z-index:600;display:none;align-items:center;justify-content:center;padding:1rem;
 }
 .assessment-modal.show{display:flex}
 .assessment-box{
-  background:#fff;border-radius:var(--radius-lg);width:100%;max-width:480px;
-  box-shadow:0 16px 56px rgba(0,0,0,.15);overflow:hidden;
+  background:var(--bg2);border-radius:var(--radius-lg);width:100%;max-width:480px;
+  box-shadow:0 16px 56px rgba(0,0,0,.48);overflow:hidden;
   animation:slideDown .2s ease both;
 }
 .assessment-header{
   background:linear-gradient(135deg,var(--rose-light),var(--violet-light));
   padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);
 }
-.assessment-header h3{font-family:'Playfair Display',serif;font-size:1.1rem}
+.assessment-header h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem}
 .assessment-header p{font-size:12px;color:var(--text2);margin-top:.25rem}
 .assessment-body{padding:1.5rem}
 .assess-q{font-size:15px;font-weight:600;margin-bottom:1rem}
 .assess-opts{display:grid;gap:8px}
 .assess-opt{
-  background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--radius);
   padding:.75rem 1rem;font-size:13px;cursor:pointer;text-align:left;
   transition:all .18s;
 }
@@ -587,7 +787,7 @@ nav{
 }
 @media(max-width:600px){.hamburger{display:block}}
 .mobile-nav{
-  display:none;position:fixed;inset:0;background:rgba(255,250,252,.97);
+  display:none;position:fixed;inset:0;background:rgba(15,15,20,.96);
   z-index:400;flex-direction:column;align-items:center;justify-content:center;gap:4px;
 }
 .mobile-nav.show{display:flex}
@@ -626,13 +826,13 @@ nav{
 .syl-search{
   flex:1;min-width:200px;padding:.7rem 1.1rem .7rem 2.5rem;
   border:1.5px solid var(--border);border-radius:24px;
-  font-size:.875rem;outline:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%239A8890' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat .85rem center;
+  font-size:.875rem;outline:none;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%239A8890' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat .85rem center;
   transition:border-color .2s,box-shadow .2s;
 }
-.syl-search:focus{border-color:var(--rose-mid);box-shadow:0 0 0 3px rgba(200,69,106,.08)}
+.syl-search:focus{border-color:var(--rose-mid);box-shadow:0 0 0 3px rgba(232,68,106,.08)}
 .syl-ctrl-btns{display:flex;gap:6px}
 .syl-ctrl-btn{
-  border:1px solid var(--border);background:#fff;padding:7px 15px;
+  border:1px solid var(--border);background:var(--bg2);padding:7px 15px;
   border-radius:20px;font-size:12px;cursor:pointer;color:var(--text2);
   transition:all .18s;white-space:nowrap;font-weight:500;
 }
@@ -642,7 +842,7 @@ nav{
 /* Level folder cards on index */
 .syl-level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:1.75rem}
 .syl-level-card{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);
   overflow:hidden;transition:border-color .22s,box-shadow .22s,transform .18s;
   cursor:pointer;
 }
@@ -665,20 +865,20 @@ nav{
 .syl-lc-pills{display:flex;gap:5px;flex-wrap:wrap}
 .syl-lc-pill{
   font-size:10px;padding:2px 9px;border-radius:12px;
-  border:1px solid var(--border);color:var(--text2);background:#fff;font-weight:500;
+  border:1px solid var(--border);color:var(--text2);background:var(--bg2);font-weight:500;
 }
 .syl-lc-arrow{font-size:15px;color:var(--text3);transition:transform .18s}
 .syl-level-card:hover .syl-lc-arrow{transform:translateX(4px);color:var(--rose)}
 
 /* ── LEVEL DETAIL PAGE ── */
 .syl-detail-hero{
-  background:linear-gradient(135deg,#fff 0%,var(--rose-light) 60%,#f0eeff 100%);
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--rose-light) 60%,var(--violet-light) 100%);
   border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:1.5rem 1.75rem;margin-bottom:1.5rem;
   display:flex;align-items:center;gap:18px;
 }
 .syl-detail-emoji{font-size:48px;line-height:1;flex-shrink:0}
-.syl-detail-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;margin-bottom:4px}
+.syl-detail-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:600;margin-bottom:4px}
 .syl-detail-sub{font-size:13px;color:var(--text2);line-height:1.65;max-width:520px}
 .syl-detail-stats{display:flex;gap:8px;margin-top:.75rem;flex-wrap:wrap}
 .syl-stat-pill{
@@ -692,7 +892,7 @@ nav{
   border-bottom:2px solid var(--border);padding-bottom:.75rem;
 }
 .syl-stab{
-  border:1px solid var(--border);background:#fff;padding:6px 15px;
+  border:1px solid var(--border);background:var(--bg2);padding:6px 15px;
   border-radius:20px;font-size:12px;cursor:pointer;color:var(--text2);
   transition:all .15s;font-weight:500;
 }
@@ -706,7 +906,7 @@ nav{
 /* Topic chips — clickable, link to grammar/vocab */
 .syl-chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:1rem}
 .syl-chip{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   padding:.65rem 1rem;display:flex;align-items:center;gap:10px;
   transition:all .2s;position:relative;overflow:hidden;
 }
@@ -749,7 +949,7 @@ nav{
 
 /* Linked grammar card preview */
 .syl-grammar-preview{
-  background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--radius-lg);
   padding:1rem 1.25rem;margin-bottom:8px;
   transition:border-color .2s,box-shadow .2s,transform .15s;cursor:pointer;
 }
@@ -767,14 +967,14 @@ nav{
   background:var(--rose);color:#fff;border:none;padding:9px 22px;
   border-radius:var(--radius-sm);font-size:12.5px;cursor:pointer;font-weight:500;
   transition:background .18s,transform .1s,box-shadow .18s;
-  box-shadow:0 2px 8px rgba(200,69,106,.26);margin-top:.75rem;
+  box-shadow:0 2px 8px rgba(232,68,106,.26);margin-top:.75rem;
 }
-.syl-view-all-btn:hover{background:var(--rose-dark);box-shadow:0 4px 14px rgba(200,69,106,.38)}
+.syl-view-all-btn:hover{background:var(--rose-dark);box-shadow:0 4px 14px rgba(232,68,106,.38)}
 .syl-view-all-btn:active{transform:scale(.97)}
 
 /* Linked vocab word preview */
 .syl-vocab-row{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
   padding:.8rem 1.1rem;display:flex;justify-content:space-between;align-items:flex-start;
   margin-bottom:7px;transition:border-color .2s,transform .15s;cursor:pointer;
 }
@@ -785,17 +985,152 @@ nav{
 .syl-vr-meta{text-align:right;flex-shrink:0;margin-left:10px}
 
 /* highlight flash when navigated to */
-@keyframes hlFlash{0%{background:rgba(200,69,106,.18)}100%{background:transparent}}
+@keyframes hlFlash{0%{background:rgba(232,68,106,.18)}100%{background:transparent}}
 .hl-flash{animation:hlFlash .9s ease}
 </style>
 </head>
 <body>
 
-<!-- ══ NAV ══ -->
+<!-- ══ SIDEBAR ══ -->
+<div id="sidebar">
+  <!-- Logo -->
+  <div class="sb-logo-row">
+    <div class="sb-logo" onclick="goPage('home');closeSidebar()">
+      <div class="logo-icon">E</div>
+      English<span class="accent">Edge</span>
+    </div>
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark theme">
+      <span class="tt-icon tt-sun">☀</span>
+      <span class="tt-icon tt-moon">☾</span>
+      <div class="tt-knob" id="tt-knob-sb">🌙</div>
+    </div>
+  </div>
+
+  <!-- User card -->
+  <div class="sb-user" id="sb-user-card" onclick="toggleUserMenu()" style="display:none">
+    <div class="sb-avatar" id="sb-avatar">U</div>
+    <div class="sb-user-info">
+      <div class="sb-user-name" id="sb-username">User</div>
+      <div class="sb-user-stats">
+        <span class="sb-stat-chip fire" id="sb-streak">🔥 0</span>
+        <span class="sb-stat-chip xp" id="sb-xp">⭐ 0 XP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDY -->
+  <div class="sb-section">Study</div>
+  <button class="sb-item active" data-page="home" onclick="goPage('home');closeSidebar()">
+    <span class="sb-item-icon">🏠</span><span class="sb-item-label">Home</span>
+  </button>
+  <button class="sb-item" data-page="vocab" onclick="goPage('vocab');closeSidebar()">
+    <span class="sb-item-icon">📚</span><span class="sb-item-label">Vocabulary</span>
+  </button>
+  <button class="sb-item" data-page="grammar" onclick="goPage('grammar');closeSidebar()">
+    <span class="sb-item-icon">📐</span><span class="sb-item-label">Grammar</span>
+  </button>
+  <button class="sb-item" data-page="listening" onclick="goPage('listening');closeSidebar()">
+    <span class="sb-item-icon">🎧</span><span class="sb-item-label">Listening</span>
+  </button>
+  <button class="sb-item" data-page="reading" onclick="goPage('reading');closeSidebar()">
+    <span class="sb-item-icon">📖</span><span class="sb-item-label">Reading</span>
+  </button>
+  <button class="sb-item" data-page="lessons" onclick="goPage('lessons');closeSidebar()">
+    <span class="sb-item-icon">💬</span><span class="sb-item-label">Conversation</span>
+  </button>
+  <button class="sb-item" data-page="pronunciation" onclick="goPage('pronunciation');closeSidebar()">
+    <span class="sb-item-icon">🔊</span><span class="sb-item-label">Pronunciation</span>
+  </button>
+  <button class="sb-item" data-page="alphabet" onclick="goPage('alphabet');closeSidebar()">
+    <span class="sb-item-icon">🔤</span><span class="sb-item-label">Alphabet Chart</span>
+  </button>
+  <button class="sb-item" data-page="quiz" onclick="goPage('quiz');closeSidebar()">
+    <span class="sb-item-icon">🎯</span><span class="sb-item-label">Level Practice</span>
+  </button>
+  <div class="sb-level-pills">
+    <button class="sb-level-pill" onclick="goQuizLevel('a1');closeSidebar()">A1</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('a2');closeSidebar()">A2</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('b1');closeSidebar()">B1</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('b2');closeSidebar()">B2</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('c1');closeSidebar()">C1</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('c2');closeSidebar()">C2</button>
+  </div>
+
+  <div class="sb-divider"></div>
+
+  <!-- TOOLS -->
+  <div class="sb-section">Tools</div>
+  <button class="sb-item" data-page="dashboard" onclick="goPage('dashboard');closeSidebar()">
+    <span class="sb-item-icon">📊</span><span class="sb-item-label">Dashboard</span>
+  </button>
+  <button class="sb-item" data-page="notes" onclick="goPage('notes');closeSidebar()">
+    <span class="sb-item-icon">📝</span><span class="sb-item-label">Smart Notes</span>
+  </button>
+  <button class="sb-item" data-page="srs" onclick="goPage('srs');closeSidebar()">
+    <span class="sb-item-icon">⭐</span><span class="sb-item-label">SRS Review</span>
+    <span class="sb-badge amber" id="sb-srs-badge">99+</span>
+  </button>
+  <button class="sb-item" data-page="goals" onclick="goPage('goals');closeSidebar()">
+    <span class="sb-item-icon">🎯</span><span class="sb-item-label">My Goals</span>
+  </button>
+  <button class="sb-item" data-page="community" onclick="goPage('community');closeSidebar()">
+    <span class="sb-item-icon">💬</span><span class="sb-item-label">Community Chat</span>
+    <span class="sb-badge" id="sb-chat-badge" style="display:none">3</span>
+  </button>
+  <button class="sb-item" data-page="timer" onclick="goPage('timer');closeSidebar()">
+    <span class="sb-item-icon">⏱</span><span class="sb-item-label">Focus Timer</span>
+  </button>
+
+  <div class="sb-divider"></div>
+
+  <!-- ACCOUNT -->
+  <div class="sb-section">Account</div>
+  <button class="sb-item" data-page="syllabus" onclick="goPage('syllabus');closeSidebar()">
+    <span class="sb-item-icon">📋</span><span class="sb-item-label">Syllabus</span>
+  </button>
+  <button class="sb-item" data-page="profile" onclick="goPage('profile');closeSidebar()">
+    <span class="sb-item-icon">👤</span><span class="sb-item-label">Profile</span>
+  </button>
+
+  <!-- Bottom sign-in/out -->
+  <div class="sb-bottom">
+    <button class="sb-sign-in-btn" id="sb-signin-btn" onclick="openLoginModal()">Sign In / Sign Up</button>
+    <button class="sb-sign-out-btn" id="sb-signout-btn" style="display:none" onclick="doSignOut()">Sign Out</button>
+  </div>
+</div>
+
+<!-- ══ SIDEBAR OVERLAY (mobile) ══ -->
+<div id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ MAIN WRAP ══ -->
+<div id="main-wrap">
+
+  <!-- TOPBAR (mobile only) -->
+  <div id="topbar">
+    <div class="tb-logo" onclick="goPage('home')">
+      <div class="logo-icon" style="width:28px;height:28px;font-size:13px;border-radius:8px">E</div>
+      English<span class="accent">Edge</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="sb-stat-chip fire" id="tb-streak" style="font-size:11px;display:none">🔥 0</span>
+      <span class="sb-stat-chip xp" id="tb-xp" style="font-size:11px;display:none">⭐ 0</span>
+      <div class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark theme">
+        <span class="tt-icon tt-sun">☀</span>
+        <span class="tt-icon tt-moon">☾</span>
+        <div class="tt-knob" id="tt-knob">🌙</div>
+      </div>
+      <button class="hamburger" onclick="openSidebar()">☰</button>
+    </div>
+  </div>
+
+  <!-- PAGES WRAPPER -->
+  <div id="pages-wrap">
+
+<!-- ══ OLD NAV (hidden, kept for modal triggers) ══ -->
 <nav>
   <div class="logo" onclick="goPage('home')">
     <div class="logo-icon">E</div>
-    English<span class="accent">Learn</span>
+    English<span class="accent">Edge</span>
   </div>
   <div class="nav-links">
     <button class="nav-btn active" onclick="goPage('home')">Home</button>
@@ -804,11 +1139,11 @@ nav{
     <button class="nav-btn" onclick="goPage('grammar')">Grammar</button>
     <button class="nav-btn" onclick="goPage('vocab')">Vocabulary</button>
     <button class="nav-btn" onclick="goPage('quiz')">Quiz</button>
+    <button class="nav-btn" onclick="goPage('reading')">Reading</button>
     <button class="nav-btn" onclick="goPage('syllabus')">Syllabus</button>
     <button class="nav-btn" onclick="goPage('dashboard')">Dashboard</button>
   </div>
   <div class="nav-right">
-    <button class="hamburger" onclick="toggleMobileNav()">☰</button>
     <button class="login-btn" id="nav-login-btn" onclick="openLoginModal()">Sign In</button>
     <div class="user-pill" id="user-pill" onclick="toggleUserMenu()">
       <div class="user-avatar" id="user-avatar-letter">U</div>
@@ -823,24 +1158,11 @@ nav{
   </div>
 </nav>
 
-<!-- ══ MOBILE NAV ══ -->
-<div class="mobile-nav" id="mobile-nav">
-  <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
-  <button class="mobile-nav-btn" onclick="goPage('home');toggleMobileNav()">Home</button>
-  <button class="mobile-nav-btn" onclick="goPage('alphabet');toggleMobileNav()">Alphabet</button>
-  <button class="mobile-nav-btn" onclick="goPage('lessons');toggleMobileNav()">Lessons</button>
-  <button class="mobile-nav-btn" onclick="goPage('grammar');toggleMobileNav()">Grammar</button>
-  <button class="mobile-nav-btn" onclick="goPage('vocab');toggleMobileNav()">Vocabulary</button>
-  <button class="mobile-nav-btn" onclick="goPage('quiz');toggleMobileNav()">Quiz</button>
-  <button class="mobile-nav-btn" onclick="goPage('syllabus');toggleMobileNav()">Syllabus</button>
-  <button class="mobile-nav-btn" onclick="goPage('dashboard');toggleMobileNav()">Dashboard</button>
-</div>
-
 <!-- ══ LOGIN MODAL ══ -->
 <div class="modal-overlay" id="login-overlay" onclick="closeLoginModal(event)">
   <div class="login-modal">
     <div class="modal-header">
-      <h2>Welcome to EnglishLearn ✨</h2>
+      <h2>Welcome to English Edge ✨</h2>
       <p>Start your English journey today</p>
     </div>
     <div class="modal-tabs">
@@ -995,6 +1317,12 @@ nav{
       <span class="badge pink">Quiz</span>
       <h3>Practice Quizzes</h3>
       <p>Test yourself with multiple-choice quizzes: definitions, synonyms, and fill-in-the-blank.</p>
+    </div>
+    <div class="card" onclick="goPage('reading')">
+      <span class="card-emoji">📰</span>
+      <span class="badge b1">Reading</span>
+      <h3>Reading Comprehension</h3>
+      <p>Read graded passages from Starter to C1 and answer comprehension questions to earn XP.</p>
     </div>
     <div class="card" onclick="goPage('dashboard')">
       <span class="card-emoji">⏱️</span>
@@ -1221,6 +1549,27 @@ nav{
   </div>
 </div>
 
+<!-- ── READING ── -->
+<div class="page" id="page-reading">
+  <p class="section-title">Reading Comprehension</p>
+  <p class="section-sub">Read a passage, then answer the questions below. Earn XP for every correct answer!</p>
+
+  <!-- Level tabs -->
+  <div class="tab-row" id="reading-level-tabs"></div>
+
+  <!-- Passage card -->
+  <div id="reading-passage-wrap" style="margin-bottom:1.25rem"></div>
+
+  <!-- Questions -->
+  <div id="reading-questions-wrap"></div>
+
+  <!-- Result banner -->
+  <div id="reading-result" style="display:none;margin-top:1.25rem"></div>
+
+  <!-- Nav buttons -->
+  <div style="display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap" id="reading-nav-btns"></div>
+</div>
+
 <!-- ── SYLLABUS (multi-page) ── -->
 <div class="page" id="page-syllabus">
 
@@ -1261,6 +1610,177 @@ nav{
   </div>
 
 </div>
+
+<!-- ── PRONUNCIATION ── -->
+<div class="page" id="page-pronunciation">
+  <p class="section-title">🔊 Pronunciation</p>
+  <p class="section-sub">Master the 44 sounds of English — vowels, consonants, and tricky minimal pairs.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:1.5rem">
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🗣️</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Vowel Sounds</div>
+      <div style="font-size:12px;color:var(--text2)">Short & long vowels: /æ/ /iː/ /ɒ/ /uː/ and more</div>
+      <span class="badge a1" style="margin-top:.6rem;display:inline-block">12 sounds</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">💨</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Consonant Sounds</div>
+      <div style="font-size:12px;color:var(--text2)">Stops, fricatives, affricates — /θ/ /ð/ /ʃ/ /tʃ/</div>
+      <span class="badge a2" style="margin-top:.6rem;display:inline-block">24 sounds</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🔀</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Minimal Pairs</div>
+      <div style="font-size:12px;color:var(--text2)">ship/sheep · bit/beat · live/leave</div>
+      <span class="badge b1" style="margin-top:.6rem;display:inline-block">B1+</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🎵</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Word Stress</div>
+      <div style="font-size:12px;color:var(--text2)">PHOtograph · phoTOgraphy · photoGRAPHic</div>
+      <span class="badge b1" style="margin-top:.6rem;display:inline-block">B1+</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🌊</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Connected Speech</div>
+      <div style="font-size:12px;color:var(--text2)">Linking, elision, assimilation in natural speech</div>
+      <span class="badge b2" style="margin-top:.6rem;display:inline-block">B2+</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🎙️</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Intonation Patterns</div>
+      <div style="font-size:12px;color:var(--text2)">Rising, falling, and fall-rise tones in sentences</div>
+      <span class="badge b2" style="margin-top:.6rem;display:inline-block">B2+</span>
+    </div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;text-align:center;color:var(--text2);font-size:13px">
+    🚧 Interactive audio exercises coming soon — check back for phoneme drills and listening comparisons!
+  </div>
+</div>
+
+<!-- ── LISTENING ── -->
+<div class="page" id="page-listening">
+  <p class="section-title">🎧 Listening</p>
+  <p class="section-sub">Train your ear with graded audio — dialogues, lectures, and real-world scenarios.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:1.5rem">
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">🛒</div>
+        <div><div style="font-weight:700;font-size:13px">At the Supermarket</div><span class="badge starter">Starter</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">A short conversation between a shopper and a cashier. Focus on numbers, greetings, and everyday nouns.</div>
+    </div>
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">☎️</div>
+        <div><div style="font-weight:700;font-size:13px">Phone Booking</div><span class="badge a1">A1</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">Calling a restaurant to make a reservation. Practise listening for times, names, and numbers.</div>
+    </div>
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">🎙️</div>
+        <div><div style="font-weight:700;font-size:13px">News Bulletin</div><span class="badge b1">B1</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">A 90-second radio news segment with comprehension questions on main ideas and supporting details.</div>
+    </div>
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">🎓</div>
+        <div><div style="font-weight:700;font-size:13px">Academic Lecture</div><span class="badge b2">B2</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">Extract from a university lecture on psychology. Note-taking and inference questions included.</div>
+    </div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;text-align:center;color:var(--text2);font-size:13px">
+    🚧 Audio player and transcripts coming soon — all tracks will include speed control and vocabulary tooltips!
+  </div>
+</div>
+
+<!-- ── SMART NOTES ── -->
+<div class="page" id="page-notes">
+  <p class="section-title">📝 Smart Notes</p>
+  <p class="section-sub">Your personal study notebook — jot down words, rules, and examples as you learn.</p>
+  <div id="notes-list" style="margin-bottom:1rem"></div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+    <div style="font-size:13px;font-weight:600;margin-bottom:.75rem;color:var(--text2)">➕ Add a note</div>
+    <input type="text" id="note-title-inp" placeholder="Title (e.g. Phrasal Verbs)" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;margin-bottom:8px;outline:none"/>
+    <textarea id="note-body-inp" placeholder="Your note here…" rows="4" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;resize:vertical;outline:none;line-height:1.6"></textarea>
+    <button class="btn-primary" style="margin-top:8px" onclick="addNote()">Save Note</button>
+  </div>
+</div>
+
+<!-- ── SRS REVIEW ── -->
+<div class="page" id="page-srs">
+  <p class="section-title">⭐ SRS Review</p>
+  <p class="section-sub">Spaced Repetition System — review the words due today to lock them into long-term memory.</p>
+  <div id="srs-card-wrap" style="max-width:520px;margin:0 auto"></div>
+</div>
+
+<!-- ── MY GOALS ── -->
+<div class="page" id="page-goals">
+  <p class="section-title">🎯 My Goals</p>
+  <p class="section-sub">Set weekly targets and track your progress — staying focused makes you 3× more likely to succeed.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:1.5rem" id="goals-grid"></div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+    <div style="font-size:13px;font-weight:600;margin-bottom:.75rem">➕ Add a Goal</div>
+    <input type="text" id="goal-inp" placeholder="e.g. Learn 50 new words this week" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;outline:none"/>
+    <button class="btn-primary" style="margin-top:8px" onclick="addGoal()">Add Goal</button>
+  </div>
+</div>
+
+<!-- ── COMMUNITY CHAT ── -->
+<div class="page" id="page-community">
+  <p class="section-title">💬 Community Chat</p>
+  <p class="section-sub">Practice English with other learners — ask questions, share tips, and encourage each other!</p>
+  <div id="chat-messages" style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem;height:340px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:10px"></div>
+  <div style="display:flex;gap:8px">
+    <input type="text" id="chat-inp" placeholder="Type a message… (press Enter to send)" style="flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--text);font-size:13px;outline:none" onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="btn-primary" onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<!-- ── PROFILE ── -->
+<div class="page" id="page-profile">
+  <p class="section-title">👤 Profile</p>
+  <p class="section-sub">Your learning identity — stats, achievements, and account details.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center">
+      <div id="profile-avatar" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#B02050);border:3px solid var(--rose-mid);display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;font-weight:700;margin:0 auto 1rem">?</div>
+      <div id="profile-name" style="font-size:17px;font-weight:700;margin-bottom:3px">Guest</div>
+      <div id="profile-email" style="font-size:12px;color:var(--text2);margin-bottom:1rem">Not signed in</div>
+      <button class="btn-outline" style="font-size:12px;padding:7px 18px" onclick="openLoginModal()">Sign In / Up</button>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+      <div style="font-size:13px;font-weight:700;margin-bottom:1rem;color:var(--text2)">📊 Your Stats</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--amber)" id="profile-streak">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Day Streak 🔥</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--violet)" id="profile-xp">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Total XP ⭐</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--teal)" id="profile-words">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Words Learnt 📚</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--rose-dark)" id="profile-quizzes">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Quizzes Done 🎯</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+      <div style="font-size:13px;font-weight:700;margin-bottom:1rem;color:var(--text2)">🏆 Achievements</div>
+      <div id="achievements-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+</div>
+
+  </div><!-- end #pages-wrap -->
+</div><!-- end #main-wrap -->
 
 <!-- ══════════════════════════════════ SCRIPTS ══════════════════════════════════ -->
 <script>
@@ -1717,17 +2237,30 @@ let assessChosenLevel = 'a1';
 // ═══════════════════════════════
 function goPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-'+id).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach((b,i) => {
-    const pages=['home','alphabet','lessons','grammar','vocab','quiz','dashboard'];
-    b.classList.toggle('active', pages[i]===id);
+  const pg = document.getElementById('page-'+id);
+  if(pg) pg.classList.add('active');
+  // Sidebar active
+  document.querySelectorAll('.sb-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === id);
   });
   currentPage = id;
   if(id==='dashboard') buildDashboard();
+  if(id==='reading') initReading();
+  if(id==='srs') initSRS();
+  if(id==='goals') renderGoals();
+  if(id==='profile') renderProfile();
+  if(id==='community') initChat();
+  if(id==='notes') renderNotes();
 }
-function toggleMobileNav(){
-  document.getElementById('mobile-nav').classList.toggle('show');
+function openSidebar(){
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sb-overlay').classList.add('show');
 }
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sb-overlay').classList.remove('show');
+}
+function toggleMobileNav(){ openSidebar(); }
 
 // ═══════════════════════════════
 //  AUTH
@@ -1757,6 +2290,24 @@ function loginUser(name){
   userXP=Math.floor(Math.random()*500)+100;
   userStreak=Math.floor(Math.random()*15)+1;
   document.getElementById('login-overlay').classList.remove('show');
+  // Update sidebar user card
+  const card = document.getElementById('sb-user-card');
+  if(card){
+    card.style.display='flex';
+    document.getElementById('sb-avatar').textContent = name.charAt(0).toUpperCase();
+    document.getElementById('sb-username').textContent = name;
+    document.getElementById('sb-streak').textContent = '🔥 '+userStreak;
+    document.getElementById('sb-xp').textContent = '⭐ '+userXP+' XP';
+  }
+  // Topbar stats
+  const ts = document.getElementById('tb-streak');
+  const tx = document.getElementById('tb-xp');
+  if(ts){ts.textContent='🔥 '+userStreak;ts.style.display=''}
+  if(tx){tx.textContent='⭐ '+userXP;tx.style.display=''}
+  // Show sign-out, hide sign-in
+  document.getElementById('sb-signin-btn').style.display='none';
+  document.getElementById('sb-signout-btn').style.display='block';
+  // Legacy pill (hidden but used elsewhere)
   document.getElementById('nav-login-btn').style.display='none';
   const pill=document.getElementById('user-pill');
   pill.classList.add('show');
@@ -1765,6 +2316,19 @@ function loginUser(name){
   document.getElementById('pill-streak').textContent='🔥 '+userStreak;
   document.getElementById('pill-xp').textContent='⭐ '+userXP+' XP';
   if(currentPage==='dashboard') buildDashboard();
+}
+function doSignOut(){
+  currentUser=null;
+  userXP=0;userStreak=0;
+  const card=document.getElementById('sb-user-card');
+  if(card) card.style.display='none';
+  document.getElementById('sb-signin-btn').style.display='block';
+  document.getElementById('sb-signout-btn').style.display='none';
+  const ts=document.getElementById('tb-streak');const tx=document.getElementById('tb-xp');
+  if(ts) ts.style.display='none'; if(tx) tx.style.display='none';
+  document.getElementById('user-pill').classList.remove('show');
+  document.getElementById('nav-login-btn').style.display='';
+  goPage('home');
 }
 function toggleUserMenu(){
   const m=document.getElementById('login-overlay');
@@ -1778,6 +2342,17 @@ function selectLevel(lvl, btn){
   document.querySelectorAll('.level-sel-btn').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
   currentLevel=lvl;
+}
+
+// ── Jump to Level Practice (quiz) pre-filtered to a CEFR level ──
+function goQuizLevel(lvl){
+  goPage('quiz');
+  qLevel=lvl; qScore=0; qStreak=0; qTotal=0;
+  document.querySelectorAll('.level-btn').forEach(b=>{
+    b.className='level-btn'+(b.textContent.toLowerCase()===lvl ? ' active-'+lvl : '');
+  });
+  updateQStats();
+  nextQ();
 }
 
 // ═══════════════════════════════
@@ -2055,6 +2630,8 @@ function awardXP(amt){
   userXP+=amt;
   if(document.getElementById('pill-xp')) document.getElementById('pill-xp').textContent='⭐ '+userXP+' XP';
   if(document.getElementById('xp-big')) document.getElementById('xp-big').textContent=userXP;
+  if(document.getElementById('sb-xp')) document.getElementById('sb-xp').textContent='⭐ '+userXP+' XP';
+  if(document.getElementById('tb-xp')) document.getElementById('tb-xp').textContent='⭐ '+userXP;
   updateGoals();
 }
 
@@ -2062,7 +2639,7 @@ function awardXP(amt){
 //  TIMER
 // ═══════════════════════════════
 const timerLabels={pomodoro:'POMODORO',short:'SHORT BREAK',long:'LONG BREAK',deep:'DEEP STUDY'};
-const timerColors={pomodoro:'#C8456A',short:'#1B7A6F',long:'#5B3EA8',deep:'#1E5FA8'};
+const timerColors={pomodoro:'#E8446A',short:'#2DD4BF',long:'#A78BFA',deep:'#5EA8FF'};
 function setTimerMode(mode,btn){
   if(timerRunning) resetTimer();
   timerMode=mode;
@@ -2319,7 +2896,7 @@ goPage('home');
 const sylData = [
   {
     key:'starter', emoji:'🌱', label:'Starter', badge:'starter',
-    color:'var(--teal)', bg:'var(--teal-light)', dotColor:'#1B7A6F',
+    color:'var(--teal)', bg:'var(--teal-light)', dotColor:'#2DD4BF',
     desc:'Absolute beginner — alphabet, letters, sounds, first greetings and numbers',
     sections:[
       { id:'grammar', icon:'📐', title:'Grammar', type:'grammar',
@@ -2383,7 +2960,7 @@ const sylData = [
   },
   {
     key:'a1', emoji:'☀️', label:'A1 — Beginner', badge:'a1',
-    color:'var(--blue)', bg:'var(--blue-light)', dotColor:'#1E5FA8',
+    color:'var(--blue)', bg:'var(--blue-light)', dotColor:'#5EA8FF',
     desc:'Introduce yourself, ask simple questions, talk about family and routines',
     sections:[
       { id:'grammar', icon:'📐', title:'Grammar', type:'grammar',
@@ -2443,7 +3020,7 @@ const sylData = [
   },
   {
     key:'a2', emoji:'🌤️', label:'A2 — Elementary', badge:'a2',
-    color:'var(--amber)', bg:'var(--amber-light)', dotColor:'#B86A0F',
+    color:'var(--amber)', bg:'var(--amber-light)', dotColor:'#F0B429',
     desc:'Describe experiences, express opinions, discuss routines and future plans',
     sections:[
       { id:'grammar', icon:'📐', title:'Grammar', type:'grammar',
@@ -2502,7 +3079,7 @@ const sylData = [
   },
   {
     key:'b1', emoji:'⛅', label:'B1 — Intermediate', badge:'b1',
-    color:'#B84A0F', bg:'#FFF0EB', dotColor:'#B84A0F',
+    color:'#F0944D', bg:'rgba(240,148,77,.12)', dotColor:'#F0944D',
     desc:'Handle travel situations, discuss familiar topics, write simple connected text',
     sections:[
       { id:'grammar', icon:'📐', title:'Grammar', type:'grammar',
@@ -2575,7 +3152,7 @@ const sylData = [
   },
   {
     key:'b2', emoji:'🌬️', label:'B2 — Upper-Intermediate', badge:'b2',
-    color:'var(--violet)', bg:'var(--violet-light)', dotColor:'#5B3EA8',
+    color:'var(--violet)', bg:'var(--violet-light)', dotColor:'#A78BFA',
     desc:'Interact fluently, write clear detailed text, understand complex ideas',
     sections:[
       { id:'grammar', icon:'📐', title:'Grammar', type:'grammar',
@@ -2650,7 +3227,7 @@ const sylData = [
   },
   {
     key:'c1', emoji:'🌪️', label:'C1 — Advanced', badge:'c1',
-    color:'var(--red)', bg:'var(--red-light)', dotColor:'#A02828',
+    color:'var(--red)', bg:'var(--red-light)', dotColor:'#F87171',
     desc:'Express spontaneously, use language flexibly, produce complex, structured text',
     sections:[
       { id:'grammar', icon:'📐', title:'Grammar', type:'grammar',
@@ -2723,7 +3300,7 @@ const sylData = [
   },
   {
     key:'c2', emoji:'⚡', label:'C2 — Proficient', badge:'c2',
-    color:'#8A6800', bg:'var(--gold-light)', dotColor:'#8A6800',
+    color:'#FBBF24', bg:'var(--gold-light)', dotColor:'#FBBF24',
     desc:'Near-native mastery — style, rhetoric, cultural nuance and literary expression',
     sections:[
       { id:'grammar', icon:'📐', title:'Grammar', type:'grammar',
@@ -2802,10 +3379,10 @@ const sylLevelMeta = {
   starter:{color:'var(--teal)',bg:'var(--teal-light)'},
   a1:{color:'var(--blue)',bg:'var(--blue-light)'},
   a2:{color:'var(--amber)',bg:'var(--amber-light)'},
-  b1:{color:'#B84A0F',bg:'#FFF0EB'},
+  b1:{color:'#F0944D',bg:'rgba(240,148,77,.12)'},
   b2:{color:'var(--violet)',bg:'var(--violet-light)'},
   c1:{color:'var(--red)',bg:'var(--red-light)'},
-  c2:{color:'#8A6800',bg:'var(--gold-light)'},
+  c2:{color:'#FBBF24',bg:'var(--gold-light)'},
 };
 
 let sylActivePage = 'index'; // 'index' | 'detail'
@@ -2850,7 +3427,7 @@ function sylGoDetail(levelKey){
       <div class="syl-detail-stats">
         <span class="syl-stat-pill" style="background:${lv.bg};color:${lv.color};border-color:${lv.color}33">${lv.sections.length} Sections</span>
         <span class="syl-stat-pill" style="background:${lv.bg};color:${lv.color};border-color:${lv.color}33">${totalTopics} Topics</span>
-        <span class="syl-stat-pill" style="background:var(--green-light);color:var(--green);border-color:#a8d8b0">${linkedCount} Linked</span>
+        <span class="syl-stat-pill" style="background:var(--green-light);color:var(--green);border-color:rgba(74,222,128,.4)">${linkedCount} Linked</span>
       </div>
     </div>`;
 
@@ -3012,7 +3589,362 @@ function sylGoVocab(levelKey, catFilter){
   }, 80);
 }
 
-// ── Build the index page level cards ──
+// ═══════════════════════════════
+//  READING COMPREHENSION
+// ═══════════════════════════════
+
+const readingData = {
+  starter: [
+    {
+      id:'s1', title:'My Family', emoji:'👨‍👩‍👧',
+      badge:'starter',
+      text:`My name is Sara. I have a small family. I have a mother, a father, and one brother. My brother's name is Tom. He is eight years old. I am ten years old.
+
+My mother is a teacher. She teaches at a school near our house. My father is a doctor. He works at a big hospital in the city.
+
+We have a cat. Her name is Luna. She is white and very soft. We all love Luna very much.
+
+At the weekend, we go to the park together. We eat, play, and laugh. I am very happy with my family.`,
+      qs:[
+        {q:'What is the girl\'s name?', opts:['Luna','Sara','Tom','Anna'], ans:1},
+        {q:'How old is Tom?', opts:['Six','Seven','Eight','Ten'], ans:2},
+        {q:'What is the mother\'s job?', opts:['Doctor','Nurse','Teacher','Driver'], ans:2},
+        {q:'What is the cat\'s name?', opts:['Lily','Luna','Lara','Lena'], ans:1},
+        {q:'Where do they go at the weekend?', opts:['The school','The hospital','The shop','The park'], ans:3},
+      ]
+    },
+    {
+      id:'s2', title:'Colors and Animals', emoji:'🌈',
+      badge:'starter',
+      text:`I like animals. My favourite animal is a dog. Dogs are very friendly. My dog is brown and white. His name is Max.
+
+My friend has a cat. The cat is black. Her name is Midnight. Midnight likes to sleep all day.
+
+At school, we have a fish tank. There are six fish in the tank. Three fish are red and three fish are orange. They are very beautiful.
+
+I also like birds. Birds can fly. Some birds are green. Some birds are blue. Blue is my favourite colour.`,
+      qs:[
+        {q:'What is the boy\'s favourite animal?', opts:['Cat','Fish','Bird','Dog'], ans:3},
+        {q:'What colour is Max?', opts:['Black and white','Brown and white','Orange and red','Blue and green'], ans:1},
+        {q:'What is the friend\'s cat called?', opts:['Luna','Midnight','Shadow','Blacky'], ans:1},
+        {q:'How many fish are in the tank?', opts:['Three','Four','Five','Six'], ans:3},
+        {q:'What is the writer\'s favourite colour?', opts:['Green','Red','Blue','Orange'], ans:2},
+      ]
+    },
+  ],
+  a1: [
+    {
+      id:'a1a', title:'A Day in My Life', emoji:'☀️',
+      badge:'a1',
+      text:`My name is Ahmed. I am twelve years old. I live in a small town with my parents and my sister.
+
+Every morning, I wake up at seven o'clock. I wash my face, brush my teeth, and have breakfast. I usually eat bread and drink a glass of milk. Then I walk to school with my sister.
+
+At school, I study English, Maths, Science, and Art. My favourite subject is English because I like reading stories. School finishes at three o'clock.
+
+In the evening, I do my homework first. After that, I watch TV or play outside with my friends. I go to bed at nine o'clock.
+
+At the weekend, my family goes to the market. My mother buys vegetables and fruit. My father buys newspapers. I always buy a small book.`,
+      qs:[
+        {q:'What time does Ahmed wake up?', opts:['Six o\'clock','Seven o\'clock','Eight o\'clock','Nine o\'clock'], ans:1},
+        {q:'What does Ahmed eat for breakfast?', opts:['Rice and eggs','Bread and milk','Fruit and juice','Cereal and tea'], ans:1},
+        {q:'What is Ahmed\'s favourite subject?', opts:['Maths','Science','Art','English'], ans:3},
+        {q:'What does Ahmed do after homework?', opts:['Goes to bed','Reads a book','Watches TV or plays outside','Helps his mother'], ans:2},
+        {q:'What does Ahmed buy at the market?', opts:['Vegetables','Newspapers','A small book','Fruit'], ans:2},
+      ]
+    },
+    {
+      id:'a1b', title:'The New Puppy', emoji:'🐶',
+      badge:'a1',
+      text:`Last Saturday, my family got a new puppy. His name is Buddy. He is small, brown, and very energetic.
+
+Buddy wakes up early every morning. He barks and jumps on my bed. I do not always like this, but he is so cute that I cannot be angry.
+
+My sister gives Buddy his food every morning. She puts water and special puppy food in two small bowls. Buddy eats very quickly!
+
+In the afternoon, I take Buddy for a walk in the park. He loves to run and smell everything. Other people at the park always smile when they see him.
+
+At night, Buddy sleeps in a small basket near my bed. Sometimes he cries a little, but then he falls asleep quickly. Having a puppy is a lot of work, but it is wonderful!`,
+      qs:[
+        {q:'When did the family get the puppy?', opts:['Last Friday','Last Saturday','Last Sunday','Last Monday'], ans:1},
+        {q:'What colour is Buddy?', opts:['Black','White','Brown','Orange'], ans:2},
+        {q:'Who gives Buddy his food?', opts:['The father','The mother','The narrator','The sister'], ans:3},
+        {q:'Where does the narrator take Buddy in the afternoon?', opts:['To school','To the market','To the park','To a friend\'s house'], ans:2},
+        {q:'Where does Buddy sleep at night?', opts:['On the bed','On the sofa','In the garden','In a small basket'], ans:3},
+      ]
+    },
+  ],
+  a2: [
+    {
+      id:'a2a', title:'My Hometown', emoji:'🏙️',
+      badge:'a2',
+      text:`I come from a small city called Greenfield. It is not very large, but I love it. The city has a beautiful river that runs through the centre. People jog, cycle, and walk along the river every day.
+
+There are two large parks in Greenfield. The older park has tall oak trees that are over a hundred years old. Families often have picnics there on sunny weekends. The newer park has a modern sports centre where young people play basketball, tennis, and football.
+
+The city also has a weekly market every Thursday. Local farmers sell fresh vegetables, fruit, honey, and handmade bread. The market starts at eight in the morning and closes at two in the afternoon. It is always very busy.
+
+My favourite place in Greenfield is the old library. It was built in 1890 and has thousands of books. You can also use the computers there for free. The librarians are very helpful and friendly.
+
+I sometimes think about moving to a big city for work. But when I walk along the river in the evening and smell the fresh air, I always want to stay.`,
+      qs:[
+        {q:'What runs through the centre of Greenfield?', opts:['A road','A railway','A river','A canal'], ans:2},
+        {q:'How old are the oak trees in the older park?', opts:['Over fifty years','Over seventy years','Over a hundred years','Over two hundred years'], ans:2},
+        {q:'When does the weekly market take place?', opts:['Monday','Wednesday','Thursday','Friday'], ans:2},
+        {q:'When was the old library built?', opts:['1860','1880','1890','1900'], ans:2},
+        {q:'Why does the writer want to stay in Greenfield?', opts:['Because of the market','Because of the library','Because of the evening walk along the river','Because of the sports centre'], ans:2},
+      ]
+    },
+  ],
+  b1: [
+    {
+      id:'b1a', title:'Social Media and Young People', emoji:'📱',
+      badge:'b1',
+      text:`Social media has become a central part of life for millions of teenagers around the world. Platforms such as Instagram, YouTube, and TikTok allow young people to share photos, watch videos, and connect with friends. However, researchers and parents are increasingly concerned about the effects of heavy social media use.
+
+Studies show that teenagers who spend more than three hours a day on social media are more likely to report feelings of anxiety and low self-esteem. Many young users compare their lives to the carefully edited images they see online, which can create unrealistic expectations about appearance and success.
+
+On the other hand, social media also has clear benefits. It allows shy or isolated young people to find communities where they feel understood. Many teenagers use platforms to learn new skills, discover creative hobbies, and keep in touch with family members who live far away.
+
+Experts suggest that the key is balance. Limiting screen time to less than two hours a day, keeping phones out of the bedroom at night, and following accounts that inspire rather than cause negative feelings are all practical steps young people can take. Parents and schools can also play an important role by having open conversations about digital wellbeing.
+
+The debate around social media is unlikely to go away. As platforms become more sophisticated, it will be important for young users to develop critical thinking skills so they can navigate the online world confidently and safely.`,
+      qs:[
+        {q:'According to the text, how many hours of daily social media use are linked to anxiety?', opts:['More than one hour','More than two hours','More than three hours','More than four hours'], ans:2},
+        {q:'What do many young users compare their lives to?', opts:['News articles','Carefully edited images online','Their parents\' lives','Sports highlights'], ans:1},
+        {q:'Which of the following is described as a benefit of social media?', opts:['It removes the need for exercise','It helps isolated young people find communities','It always improves school grades','It replaces face-to-face friendships'], ans:1},
+        {q:'What do experts recommend about screen time?', opts:['Zero hours per day','Less than two hours per day','Exactly three hours per day','Up to five hours per day'], ans:1},
+        {q:'What skill do experts say young people need to develop?', opts:['Coding skills','Creative writing','Critical thinking','Public speaking'], ans:2},
+      ]
+    },
+  ],
+  b2: [
+    {
+      id:'b2a', title:'The Psychology of Habit Formation', emoji:'🧠',
+      badge:'b2',
+      text:`Habits are the invisible architecture of daily life. Neuroscientists estimate that approximately 40 to 45 percent of our daily actions are habitual — performed automatically without conscious deliberation. Understanding how habits form and how they can be changed has significant implications for health, productivity, and personal development.
+
+The neurological basis of habit formation lies in a process called "chunking." When we repeat a behaviour in a consistent context, the brain gradually automates the sequence, storing it in the basal ganglia — a region associated with procedural memory. This frees up cognitive resources for more demanding tasks, which is why experienced drivers can navigate familiar routes while holding a conversation.
+
+Psychologist Charles Duhigg popularised the concept of the "habit loop," which consists of three components: a cue, a routine, and a reward. The cue triggers the behaviour; the routine is the behaviour itself; and the reward reinforces it, telling the brain that the loop is worth remembering. Crucially, it is the anticipation of the reward — not the reward itself — that drives habitual behaviour over time.
+
+Research suggests that forming a new habit takes anywhere from 18 to 254 days, depending on the complexity of the behaviour and individual differences. The commonly cited figure of "21 days" appears to be a myth with no empirical foundation.
+
+Changing an existing habit is notoriously difficult because the neural pathways associated with it never fully disappear. Instead, behaviour change experts recommend a strategy known as "habit stacking" — linking a desired new behaviour to an existing one — as well as modifying the environment to reduce friction for positive habits and increase it for negative ones.`,
+      qs:[
+        {q:'Approximately what percentage of our daily actions are habitual?', opts:['20–25%','30–35%','40–45%','50–55%'], ans:2},
+        {q:'Where in the brain are habits stored?', opts:['The prefrontal cortex','The hippocampus','The cerebellum','The basal ganglia'], ans:3},
+        {q:'In the "habit loop," what is the function of the reward?', opts:['It triggers the behaviour','It IS the behaviour','It reinforces the loop so the brain remembers it','It replaces the cue over time'], ans:2},
+        {q:'What does the research say about the popular "21 days" claim?', opts:['It is accurate for simple habits','It is only true for exercise habits','It is a myth with no empirical basis','It applies only to teenagers'], ans:2},
+        {q:'What does "habit stacking" involve?', opts:['Replacing all bad habits at once','Linking a new behaviour to an existing one','Removing all environmental cues','Rewarding yourself every 21 days'], ans:1},
+      ]
+    },
+  ],
+  c1: [
+    {
+      id:'c1a', title:'The Paradox of Choice', emoji:'🤔',
+      badge:'c1',
+      text:`In 2004, psychologist Barry Schwartz published a work that challenged one of liberal democracy's most cherished assumptions: that more choice is inherently better. Drawing on a wealth of psychological research, Schwartz argued that an abundance of options, far from liberating individuals, frequently paralyses them and diminishes their satisfaction — a phenomenon he termed "the paradox of choice."
+
+The foundational research underpinning this thesis was conducted by Sheena Iyengar and Mark Lepper, who demonstrated through a now-famous jam experiment that consumers presented with 24 varieties were far less likely to make a purchase than those presented with only 6, despite expressing greater initial interest. The implication was counterintuitive: reducing options can increase both engagement and satisfaction.
+
+Schwartz distinguishes between two psychological types: "maximisers," who feel compelled to evaluate every available option before committing to a choice, and "satisficers," who select the first option that meets a predefined threshold of acceptability. Maximisers, he contends, tend to make objectively better decisions but report lower levels of satisfaction — a troubling paradox given that ostensibly superior outcomes fail to translate into wellbeing.
+
+The mechanism responsible is partly attributable to what economists call "opportunity cost" and psychologists term "counterfactual thinking." When options proliferate, unchosen alternatives become increasingly salient, generating regret even when the selected option is objectively excellent. Moreover, with more choice comes greater personal responsibility; if outcomes disappoint, the individual has only themselves to blame.
+
+Critics have pointed out that subsequent attempts to replicate the jam study have produced mixed results, and that choice overload may be context-dependent rather than universal. Nevertheless, the broader argument — that Western consumer culture's relentless pursuit of optionality may be undermining the very autonomy it purports to serve — retains considerable intellectual force.`,
+      qs:[
+        {q:'What is the central argument of Schwartz\'s work?', opts:['More choice always leads to better decisions','An abundance of choice can paralyse people and reduce satisfaction','People should always be maximisers','Liberal democracies need fewer consumer goods'], ans:1},
+        {q:'What did the jam experiment demonstrate?', opts:['People prefer buying jam to other products','A larger variety always increases sales','Fewer choices can lead to higher purchase rates','Consumers are irrational in all contexts'], ans:2},
+        {q:'According to Schwartz, what is paradoxical about maximisers?', opts:['They make worse decisions but feel happier','They make better decisions but report lower satisfaction','They always regret their choices regardless of outcome','They are less intelligent than satisficers'], ans:1},
+        {q:'What psychological process contributes to regret when many options exist?', opts:['Cognitive dissonance','Confirmation bias','Counterfactual thinking','Anchoring effect'], ans:2},
+        {q:'How do critics qualify the jam study\'s findings?', opts:['They say the study was fraudulent','They argue choice overload may be context-dependent','They claim maximisers are always happier','They suggest the results only apply to food'], ans:1},
+      ]
+    },
+  ],
+};
+
+let readingLevel = 'a1';
+let readingPassageIdx = 0;
+let readingAnswers = {};
+let readingSubmitted = false;
+
+function initReading(){
+  // Build level tabs
+  const tabs = document.getElementById('reading-level-tabs');
+  const levels = [
+    {k:'starter',label:'🌱 Starter'},{k:'a1',label:'☀️ A1'},{k:'a2',label:'🌤️ A2'},
+    {k:'b1',label:'⛅ B1'},{k:'b2',label:'🌬️ B2'},{k:'c1',label:'🌪️ C1'}
+  ];
+  tabs.innerHTML = levels.map(lv=>`
+    <button class="tab-btn${lv.k===readingLevel?' active':''}" onclick="setReadingLevel('${lv.k}',this)">${lv.label}</button>
+  `).join('');
+  renderReadingPassage();
+}
+
+function setReadingLevel(lv, btn){
+  readingLevel = lv;
+  readingPassageIdx = 0;
+  readingAnswers = {};
+  readingSubmitted = false;
+  document.querySelectorAll('#reading-level-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReadingPassage();
+}
+
+function renderReadingPassage(){
+  const passages = readingData[readingLevel] || [];
+  if(!passages.length){
+    document.getElementById('reading-passage-wrap').innerHTML = `<div style="color:var(--text2);font-size:14px;padding:1rem">No passages available for this level yet.</div>`;
+    document.getElementById('reading-questions-wrap').innerHTML = '';
+    document.getElementById('reading-result').style.display = 'none';
+    document.getElementById('reading-nav-btns').innerHTML = '';
+    return;
+  }
+  const p = passages[readingPassageIdx];
+  readingAnswers = {};
+  readingSubmitted = false;
+
+  // Badge colour map
+  const badgeMap = {starter:'starter',a1:'a1',a2:'a2',b1:'b1',b2:'b2',c1:'c1',c2:'c2'};
+
+  // Passage card
+  const paragraphs = p.text.trim().split('\n\n').map(para=>`<p style="margin-bottom:.85rem;line-height:1.85;font-size:14px;color:var(--text)">${para.replace(/\n/g,' ')}</p>`).join('');
+  document.getElementById('reading-passage-wrap').innerHTML = `
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+      <div style="padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--bg2),rgba(232,68,106,.05))">
+        <div style="font-size:28px">${p.emoji}</div>
+        <div>
+          <span class="badge ${badgeMap[p.badge]}" style="margin-bottom:4px">${p.badge.toUpperCase()}</span>
+          <div style="font-size:15px;font-weight:700;letter-spacing:-.01em">${p.title}</div>
+        </div>
+        <div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3)">Passage ${readingPassageIdx+1} / ${passages.length}</div>
+      </div>
+      <div style="padding:1.25rem 1.4rem">${paragraphs}</div>
+    </div>`;
+
+  // Questions
+  const qHtml = p.qs.map((q,qi)=>`
+    <div class="reading-q-block" id="rq-${qi}" style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:10px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:.75rem;display:flex;gap:8px">
+        <span style="background:var(--rose-light);color:var(--rose-dark);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;font-family:'JetBrains Mono',monospace">${qi+1}</span>
+        ${q.q}
+      </div>
+      <div style="display:grid;gap:7px">
+        ${q.opts.map((opt,oi)=>`
+          <button class="reading-opt" id="ropt-${qi}-${oi}" onclick="selectReadingAnswer(${qi},${oi})"
+            style="background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);
+            padding:.6rem 1rem;font-size:13px;cursor:pointer;text-align:left;color:var(--text);
+            transition:all .18s;display:flex;align-items:center;gap:10px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);flex-shrink:0">${['A','B','C','D'][oi]}</span>
+            ${opt}
+          </button>`).join('')}
+      </div>
+    </div>`).join('');
+  document.getElementById('reading-questions-wrap').innerHTML = qHtml;
+  document.getElementById('reading-result').style.display = 'none';
+  renderReadingNavBtns(passages.length);
+}
+
+function selectReadingAnswer(qi, oi){
+  if(readingSubmitted) return;
+  readingAnswers[qi] = oi;
+  // Highlight selected
+  const p = (readingData[readingLevel]||[])[readingPassageIdx];
+  if(!p) return;
+  p.qs.forEach((_,q)=>{
+    p.qs[q].opts.forEach((_,o)=>{
+      const btn = document.getElementById(`ropt-${q}-${o}`);
+      if(!btn) return;
+      const selected = readingAnswers[q]===o;
+      btn.style.background = selected ? 'var(--rose-light)' : 'var(--bg3)';
+      btn.style.borderColor = selected ? 'var(--rose-mid)' : 'var(--border)';
+      btn.style.color = selected ? 'var(--rose-dark)' : 'var(--text)';
+    });
+  });
+  // Show submit if all answered
+  if(Object.keys(readingAnswers).length === p.qs.length){
+    renderReadingNavBtns((readingData[readingLevel]||[]).length, true);
+  }
+}
+
+function submitReadingAnswers(){
+  readingSubmitted = true;
+  const p = (readingData[readingLevel]||[])[readingPassageIdx];
+  if(!p) return;
+  let correct = 0;
+  p.qs.forEach((q,qi)=>{
+    const chosen = readingAnswers[qi];
+    p.qs[qi].opts.forEach((_,oi)=>{
+      const btn = document.getElementById(`ropt-${qi}-${oi}`);
+      if(!btn) return;
+      if(oi === q.ans){
+        btn.style.background = 'var(--green-light)';
+        btn.style.borderColor = 'var(--green)';
+        btn.style.color = 'var(--green)';
+      } else if(chosen===oi){
+        btn.style.background = 'var(--red-light)';
+        btn.style.borderColor = 'var(--red)';
+        btn.style.color = 'var(--red)';
+      }
+      btn.style.cursor = 'default';
+    });
+    if(chosen===q.ans) correct++;
+  });
+
+  const total = p.qs.length;
+  const pct = Math.round(correct/total*100);
+  const xp = correct * 10;
+  userXP += xp;
+  quizzesToday++;
+  if(document.getElementById('sb-xp')) document.getElementById('sb-xp').textContent='⭐ '+userXP+' XP';
+  if(document.getElementById('tb-xp')) document.getElementById('tb-xp').textContent='⭐ '+userXP;
+
+  const emoji = pct===100?'🏆':pct>=80?'🌟':pct>=60?'👍':'📖';
+  const msg = pct===100?'Perfect score! Outstanding!':pct>=80?'Excellent work!':pct>=60?'Good effort — keep reading!':'Keep practising — you\'ll improve!';
+  const resultEl = document.getElementById('reading-result');
+  resultEl.style.display = 'block';
+  resultEl.innerHTML = `
+    <div style="background:linear-gradient(135deg,var(--bg2),rgba(232,68,106,.07));border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="font-size:40px">${emoji}</div>
+      <div style="flex:1">
+        <div style="font-size:16px;font-weight:700;margin-bottom:3px">${msg}</div>
+        <div style="font-size:13px;color:var(--text2)">You got <strong style="color:var(--rose-dark)">${correct} out of ${total}</strong> correct (${pct}%)</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--violet)">+${xp}</div>
+        <div style="font-size:11px;color:var(--text2)">XP earned</div>
+      </div>
+    </div>`;
+  renderReadingNavBtns((readingData[readingLevel]||[]).length, false, true);
+}
+
+function renderReadingNavBtns(total, showSubmit=false, showNext=false){
+  const navEl = document.getElementById('reading-nav-btns');
+  const p = (readingData[readingLevel]||[])[readingPassageIdx];
+  const allAnswered = p && Object.keys(readingAnswers).length === p.qs.length;
+  let html = '';
+  if(readingPassageIdx > 0)
+    html += `<button class="btn-outline" onclick="changeReadingPassage(-1)">← Previous</button>`;
+  if(showNext || (readingSubmitted && readingPassageIdx < total-1))
+    html += `<button class="btn-primary" onclick="changeReadingPassage(1)">Next Passage →</button>`;
+  if(!readingSubmitted && allAnswered && !showNext)
+    html += `<button class="btn-primary" onclick="submitReadingAnswers()">✓ Check Answers</button>`;
+  if(!readingSubmitted && !allAnswered)
+    html += `<span style="font-size:12px;color:var(--text2);align-self:center">Answer all questions to continue</span>`;
+  navEl.innerHTML = html;
+}
+
+function changeReadingPassage(dir){
+  const passages = readingData[readingLevel] || [];
+  readingPassageIdx = Math.max(0, Math.min(passages.length-1, readingPassageIdx+dir));
+  readingAnswers = {};
+  readingSubmitted = false;
+  renderReadingPassage();
+  document.getElementById('page-reading').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── Build syllabus index (level cards) ──
 function buildSylIndex(){
   const grid = document.getElementById('syl-level-cards');
   if(!grid) return;
@@ -3102,12 +4034,213 @@ function sylFilterSection(type, btn){
 // ── Init ──
 buildSylIndex();
 
-// Close modals on escape
+// ═══════════════════════════════
+//  SMART NOTES
+// ═══════════════════════════════
+let notesData = [];
+function renderNotes(){
+  const el = document.getElementById('notes-list');
+  if(!el) return;
+  if(!notesData.length){
+    el.innerHTML = `<div style="color:var(--text2);font-size:13px;padding:.5rem 0">No notes yet — add your first one below!</div>`;
+    return;
+  }
+  el.innerHTML = notesData.map((n,i)=>`
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div style="font-weight:700;font-size:13px;margin-bottom:5px">${n.title}</div>
+        <button onclick="deleteNote(${i})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;line-height:1;padding:0">✕</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--text2);white-space:pre-wrap;line-height:1.7">${n.body}</div>
+      <div style="font-size:10px;color:var(--text3);margin-top:6px">${n.date}</div>
+    </div>`).join('');
+}
+function addNote(){
+  const t=document.getElementById('note-title-inp').value.trim();
+  const b=document.getElementById('note-body-inp').value.trim();
+  if(!t&&!b) return;
+  notesData.unshift({title:t||'Untitled',body:b,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})});
+  document.getElementById('note-title-inp').value='';
+  document.getElementById('note-body-inp').value='';
+  renderNotes();
+}
+function deleteNote(i){notesData.splice(i,1);renderNotes();}
+
+// ═══════════════════════════════
+//  SRS REVIEW
+// ═══════════════════════════════
+let srsQueue=[], srsIdx=0, srsFlipped=false;
+function initSRS(){
+  if(srsQueue.length===0){
+    // seed with a sample of vocab
+    srsQueue = vocabData.filter((_,i)=>i%7===0).slice(0,20).sort(()=>Math.random()-.5);
+    srsIdx=0;
+  }
+  renderSRSCard();
+}
+function renderSRSCard(){
+  const el=document.getElementById('srs-card-wrap');
+  if(!el) return;
+  if(!srsQueue.length){
+    el.innerHTML=`<div style="text-align:center;padding:3rem;color:var(--text2);font-size:14px">🎉 All cards reviewed for today! Come back tomorrow.</div>`;
+    return;
+  }
+  if(srsIdx>=srsQueue.length){
+    el.innerHTML=`<div style="text-align:center;padding:3rem"><div style="font-size:40px;margin-bottom:.75rem">🏆</div><div style="font-weight:700;font-size:17px;margin-bottom:.5rem">Session complete!</div><div style="color:var(--text2);font-size:13px;margin-bottom:1.25rem">You reviewed ${srsQueue.length} cards.</div><button class="btn-primary" onclick="srsQueue=[];initSRS()">Review Again</button></div>`;
+    return;
+  }
+  const c=srsQueue[srsIdx];
+  el.innerHTML=`
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:12px">
+      <div style="padding:.75rem 1.25rem;background:var(--bg3);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <span class="badge ${c.lvl}">${c.lvl.toUpperCase()}</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3)">${srsIdx+1} / ${srsQueue.length}</span>
+      </div>
+      <div style="padding:2rem 1.5rem;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+        <div style="font-size:28px;font-weight:800;letter-spacing:-.02em">${c.w}</div>
+        <div style="font-size:13px;color:var(--text3);font-family:'JetBrains Mono',monospace">${c.ipa}</div>
+        ${srsFlipped?`
+          <div style="color:var(--text2);font-size:13px;max-width:340px;line-height:1.7;margin-top:.5rem">${c.def}</div>
+          <div style="font-size:12px;color:var(--text3);font-style:italic;margin-top:.25rem">"${c.ex}"</div>
+        `:`<button class="btn-outline" style="margin-top:.5rem;font-size:12px" onclick="srsFlipped=true;renderSRSCard()">Show Definition</button>`}
+      </div>
+    </div>
+    ${srsFlipped?`
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn-outline" style="flex:1;max-width:150px;border-color:var(--red);color:var(--red)" onclick="srsAnswer('hard')">😰 Hard</button>
+      <button class="btn-outline" style="flex:1;max-width:150px" onclick="srsAnswer('ok')">🤔 OK</button>
+      <button class="btn-primary" style="flex:1;max-width:150px" onclick="srsAnswer('easy')">😊 Easy</button>
+    </div>`:''}`;
+}
+function srsAnswer(diff){
+  srsIdx++; srsFlipped=false;
+  if(diff==='hard') srsQueue.push(srsQueue[srsIdx-1]); // push to end
+  renderSRSCard();
+}
+
+// ═══════════════════════════════
+//  MY GOALS
+// ═══════════════════════════════
+let goalsData=[
+  {text:'Complete 5 lessons this week',done:false},
+  {text:'Learn 30 new vocabulary words',done:false},
+  {text:'Finish 3 reading passages',done:false},
+];
+function renderGoals(){
+  const el=document.getElementById('goals-grid');
+  if(!el) return;
+  el.innerHTML = goalsData.map((g,i)=>`
+    <div style="background:var(--bg2);border:1.5px solid ${g.done?'var(--green)':'var(--border)'};border-radius:var(--radius-lg);padding:1.1rem 1.25rem;display:flex;align-items:flex-start;gap:12px;transition:border-color .2s">
+      <button onclick="toggleGoal(${i})" style="width:22px;height:22px;border-radius:50%;border:2px solid ${g.done?'var(--green)':'var(--border2)'};background:${g.done?'var(--green)':'transparent'};cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .18s">${g.done?'✓':''}</button>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500;${g.done?'text-decoration:line-through;color:var(--text3)':''}">${g.text}</div>
+      </div>
+      <button onclick="deleteGoal(${i})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:14px">✕</button>
+    </div>`).join('');
+}
+function toggleGoal(i){goalsData[i].done=!goalsData[i].done;renderGoals();}
+function deleteGoal(i){goalsData.splice(i,1);renderGoals();}
+function addGoal(){
+  const v=document.getElementById('goal-inp').value.trim();
+  if(!v) return;
+  goalsData.push({text:v,done:false});
+  document.getElementById('goal-inp').value='';
+  renderGoals();
+}
+
+// ═══════════════════════════════
+//  COMMUNITY CHAT
+// ═══════════════════════════════
+const chatSeed=[
+  {user:'Priya',avatar:'P',color:'#5EA8FF',msg:'Hello everyone! 👋 Just joined English Edge — it\'s amazing!',time:'09:14'},
+  {user:'Ahmed',avatar:'A',color:'#4ADE80',msg:'Welcome Priya! I\'ve been using it for 2 weeks. My vocabulary improved a lot 😊',time:'09:15'},
+  {user:'Sara',avatar:'S',color:'#F0B429',msg:'Can anyone explain the difference between "since" and "for"?',time:'09:18'},
+  {user:'Ahmed',avatar:'A',color:'#4ADE80',msg:'"For" is used with a duration — e.g. "I have studied for 2 hours". "Since" is used with a point in time — "since 9am".',time:'09:20'},
+  {user:'Priya',avatar:'P',color:'#5EA8FF',msg:'That\'s so helpful! Thank you Ahmed 🙏',time:'09:21'},
+];
+let chatMessages=[...chatSeed];
+let chatInited=false;
+function initChat(){
+  if(!chatInited){chatInited=true;}
+  renderChat();
+}
+function renderChat(){
+  const el=document.getElementById('chat-messages');
+  if(!el) return;
+  el.innerHTML = chatMessages.map(m=>`
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="width:32px;height:32px;border-radius:50%;background:${m.color};flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff">${m.avatar}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:3px">
+          <span style="font-size:12px;font-weight:700">${m.user}</span>
+          <span style="font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace">${m.time}</span>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:8px 12px;font-size:13px;line-height:1.6;color:var(--text)">${m.msg}</div>
+      </div>
+    </div>`).join('');
+  el.scrollTop = el.scrollHeight;
+}
+function sendChat(){
+  const inp=document.getElementById('chat-inp');
+  const v=inp.value.trim();
+  if(!v) return;
+  const name = currentUser?currentUser.name:'You';
+  const letter = name.charAt(0).toUpperCase();
+  const now=new Date();
+  const time=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  chatMessages.push({user:name,avatar:letter,color:'var(--rose)',msg:v,time});
+  inp.value='';
+  renderChat();
+}
+
+// ═══════════════════════════════
+//  PROFILE
+// ═══════════════════════════════
+function renderProfile(){
+  const nameEl=document.getElementById('profile-name');
+  const emailEl=document.getElementById('profile-email');
+  const avatarEl=document.getElementById('profile-avatar');
+  const stk=document.getElementById('profile-streak');
+  const xpEl=document.getElementById('profile-xp');
+  const wEl=document.getElementById('profile-words');
+  const qEl=document.getElementById('profile-quizzes');
+  if(currentUser){
+    nameEl.textContent=currentUser.name;
+    emailEl.textContent=currentUser.email||'Signed in';
+    avatarEl.textContent=currentUser.name.charAt(0).toUpperCase();
+  }
+  if(stk) stk.textContent=userStreak;
+  if(xpEl) xpEl.textContent=userXP;
+  if(wEl) wEl.textContent=wordsToday;
+  if(qEl) qEl.textContent=quizzesToday;
+  // Achievements
+  const ach=document.getElementById('achievements-list');
+  if(ach){
+    const badges=[
+      {emoji:'🔥',label:'First Streak',desc:'Logged in two days in a row',earned:userStreak>=2},
+      {emoji:'⭐',label:'XP Earner',desc:'Earned 100+ XP',earned:userXP>=100},
+      {emoji:'📖',label:'Bookworm',desc:'Completed a reading passage',earned:quizzesToday>0},
+      {emoji:'🎯',label:'Quiz Master',desc:'Got 5 questions correct',earned:userXP>=50},
+      {emoji:'🌟',label:'Word Nerd',desc:'Reviewed 10+ vocabulary cards',earned:wordsToday>=10},
+    ];
+    ach.innerHTML=badges.map(b=>`
+      <div style="display:flex;align-items:center;gap:10px;opacity:${b.earned?1:.35}">
+        <div style="width:36px;height:36px;border-radius:50%;background:${b.earned?'var(--rose-light)':'var(--bg3)'};border:1px solid ${b.earned?'var(--rose-mid)':'var(--border)'};display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">${b.emoji}</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700">${b.label}</div>
+          <div style="font-size:11px;color:var(--text2)">${b.desc}</div>
+        </div>
+        ${b.earned?'<span style="margin-left:auto;font-size:10px;color:var(--green);font-weight:600">✓ Earned</span>':''}
+      </div>`).join('');
+  }
+}
+
+// ── Sidebar escape key ──
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
+    closeSidebar();
     document.getElementById('login-overlay').classList.remove('show');
     document.getElementById('settings-overlay').classList.remove('show');
-    document.getElementById('mobile-nav').classList.remove('show');
     closeAssessment();
   }
 });
@@ -3125,6 +4258,27 @@ window.addEventListener('load', ()=>{
     },30);
   });
 });
+
+// ── THEME TOGGLE (Light / Dark) ──
+function applyTheme(theme){
+  if(theme==='light'){
+    document.documentElement.setAttribute('data-theme','light');
+  }else{
+    document.documentElement.removeAttribute('data-theme');
+  }
+  document.querySelectorAll('.tt-knob').forEach(k=>{ k.textContent = theme==='light' ? '☀️' : '🌙'; });
+  try{ localStorage.setItem('english-edge-theme', theme); }catch(e){}
+}
+function toggleTheme(){
+  const current = document.documentElement.getAttribute('data-theme')==='light' ? 'light' : 'dark';
+  applyTheme(current==='light' ? 'dark' : 'light');
+}
+(function initTheme(){
+  let saved = 'dark';
+  try{ saved = localStorage.getItem('english-edge-theme') || 'dark'; }catch(e){}
+  if(saved==='light') document.documentElement.setAttribute('data-theme','light');
+  document.querySelectorAll('.tt-knob').forEach(k=>{ k.textContent = saved==='light' ? '☀️' : '🌙'; });
+})();
 </script>
 </body>
 </html>
