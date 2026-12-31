@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>English Edge — Master English</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#0F0F14"/>
+
+
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<div id="sidebar">
+  <!-- Logo -->
+  <div class="sb-logo-row">
+    <div class="sb-logo" onclick="goPage('home');closeSidebar()">
+      <div class="logo-icon">E</div>
+      English<span class="accent">Edge</span>
+    </div>
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark theme">
+      <span class="tt-icon tt-sun">☀</span>
+      <span class="tt-icon tt-moon">☾</span>
+      <div class="tt-knob" id="tt-knob-sb">🌙</div>
+    </div>
+  </div>
+
+  <!-- User card -->
+  <div class="sb-user" id="sb-user-card" onclick="toggleUserMenu()" style="display:none">
+    <div class="sb-avatar" id="sb-avatar">U</div>
+    <div class="sb-user-info">
+      <div class="sb-user-name" id="sb-username">User</div>
+      <div class="sb-user-stats">
+        <span class="sb-stat-chip fire" id="sb-streak">🔥 0</span>
+        <span class="sb-stat-chip xp" id="sb-xp">⭐ 0 XP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDY -->
+  <div class="sb-section">Study</div>
+  <button class="sb-item active" data-page="home" onclick="goPage('home');closeSidebar()">
+    <span class="sb-item-icon">🏠</span><span class="sb-item-label">Home</span>
+  </button>
+  <button class="sb-item" data-page="library" onclick="goPage('library');openLibrary();closeSidebar()">
+    <span class="sb-item-icon">📚</span><span class="sb-item-label">Edge Library</span>
+  </button>
+  <button class="sb-item" data-page="vocab" onclick="goPage('vocab');closeSidebar()">
+    <span class="sb-item-icon">📚</span><span class="sb-item-label">Vocabulary</span>
+  </button>
+  <button class="sb-item" data-page="grammar" onclick="goPage('grammar');closeSidebar()">
+    <span class="sb-item-icon">📐</span><span class="sb-item-label">Grammar</span>
+  </button>
+  <button class="sb-item" data-page="listening" onclick="goPage('listening');closeSidebar()">
+    <span class="sb-item-icon">🎧</span><span class="sb-item-label">Listening</span>
+  </button>
+  <button class="sb-item" data-page="reading" onclick="goPage('reading');closeSidebar()">
+    <span class="sb-item-icon">📖</span><span class="sb-item-label">Reading</span>
+  </button>
+  <button class="sb-item" data-page="lessons" onclick="goPage('lessons');closeSidebar()">
+    <span class="sb-item-icon">💬</span><span class="sb-item-label">Conversation</span>
+  </button>
+  <button class="sb-item" data-page="pronunciation" onclick="goPage('pronunciation');closeSidebar()">
+    <span class="sb-item-icon">🔊</span><span class="sb-item-label">Pronunciation</span>
+  </button>
+  <button class="sb-item" data-page="alphabet" onclick="goPage('alphabet');closeSidebar()">
+    <span class="sb-item-icon">🔤</span><span class="sb-item-label">Alphabet Chart</span>
+  </button>
+  <button class="sb-item" data-page="quiz" onclick="goPage('quiz');closeSidebar()">
+    <span class="sb-item-icon">🎯</span><span class="sb-item-label">Level Practice</span>
+  </button>
+  <div class="sb-level-pills">
+    <button class="sb-level-pill" onclick="goQuizLevel('a1');closeSidebar()">A1</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('a2');closeSidebar()">A2</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('b1');closeSidebar()">B1</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('b2');closeSidebar()">B2</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('c1');closeSidebar()">C1</button>
+    <button class="sb-level-pill" onclick="goQuizLevel('c2');closeSidebar()">C2</button>
+  </div>
+
+  <div class="sb-divider"></div>
+
+  <!-- TOOLS -->
+  <div class="sb-section">Tools</div>
+  <button class="sb-item" data-page="dashboard" onclick="goPage('dashboard');closeSidebar()">
+    <span class="sb-item-icon">📊</span><span class="sb-item-label">Dashboard</span>
+  </button>
+  <button class="sb-item" data-page="notes" onclick="goPage('notes');closeSidebar()">
+    <span class="sb-item-icon">📝</span><span class="sb-item-label">Smart Notes</span>
+  </button>
+  <button class="sb-item" data-page="srs" onclick="goPage('srs');closeSidebar()">
+    <span class="sb-item-icon">⭐</span><span class="sb-item-label">SRS Review</span>
+    <span class="sb-badge amber" id="sb-srs-badge">99+</span>
+  </button>
+  <button class="sb-item" data-page="goals" onclick="goPage('goals');closeSidebar()">
+    <span class="sb-item-icon">🎯</span><span class="sb-item-label">My Goals</span>
+  </button>
+  <button class="sb-item" data-page="community" onclick="goPage('community');closeSidebar()">
+    <span class="sb-item-icon">💬</span><span class="sb-item-label">Community Chat</span>
+    <span class="sb-badge" id="sb-chat-badge" style="display:none">3</span>
+  </button>
+  <button class="sb-item" data-page="timer" onclick="goPage('timer');closeSidebar()">
+    <span class="sb-item-icon">⏱</span><span class="sb-item-label">Focus Timer</span>
+  </button>
+
+  <div class="sb-divider"></div>
+
+  <!-- ACCOUNT -->
+  <div class="sb-section">Account</div>
+  <button class="sb-item" data-page="syllabus" onclick="goPage('syllabus');closeSidebar()">
+    <span class="sb-item-icon">📋</span><span class="sb-item-label">Syllabus</span>
+  </button>
+  <button class="sb-item" data-page="profile" onclick="goPage('profile');closeSidebar()">
+    <span class="sb-item-icon">👤</span><span class="sb-item-label">Profile</span>
+  </button>
+
+  <!-- Bottom sign-in/out -->
+  <div class="sb-bottom">
+    <button class="sb-sign-in-btn" id="sb-signin-btn" onclick="openLoginModal()">Sign In / Sign Up</button>
+    <button class="sb-sign-out-btn" id="sb-signout-btn" style="display:none" onclick="doSignOut()">Sign Out</button>
+  </div>
+</div>
+
+<!-- ══ SIDEBAR OVERLAY (mobile) ══ -->
+<div id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- ══ MAIN WRAP ══ -->
+<div id="main-wrap">
+
+  <!-- TOPBAR (mobile only) -->
+  <div id="topbar">
+    <div class="tb-logo" onclick="goPage('home')">
+      <div class="logo-icon" style="width:28px;height:28px;font-size:13px;border-radius:8px">E</div>
+      English<span class="accent">Edge</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="sb-stat-chip fire" id="tb-streak" style="font-size:11px;display:none">🔥 0</span>
+      <span class="sb-stat-chip xp" id="tb-xp" style="font-size:11px;display:none">⭐ 0</span>
+      <div class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark theme">
+        <span class="tt-icon tt-sun">☀</span>
+        <span class="tt-icon tt-moon">☾</span>
+        <div class="tt-knob" id="tt-knob">🌙</div>
+      </div>
+      <button class="hamburger" onclick="openSidebar()">☰</button>
+    </div>
+  </div>
+
+  <!-- PAGES WRAPPER -->
+  <div id="pages-wrap">
+
+<!-- ══ OLD NAV (hidden, kept for modal triggers) ══ -->
+<nav>
+  <div class="logo" onclick="goPage('home')">
+    <div class="logo-icon">E</div>
+    English<span class="accent">Edge</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="goPage('home')">Home</button>
+    <button class="nav-btn" onclick="goPage('alphabet')">Alphabet</button>
+    <button class="nav-btn" onclick="goPage('lessons')">Lessons</button>
+    <button class="nav-btn" onclick="goPage('grammar')">Grammar</button>
+    <button class="nav-btn" onclick="goPage('vocab')">Vocabulary</button>
+    <button class="nav-btn" onclick="goPage('quiz')">Quiz</button>
+    <button class="nav-btn" onclick="goPage('reading')">Reading</button>
+    <button class="nav-btn" onclick="goPage('syllabus')">Syllabus</button>
+    <button class="nav-btn" onclick="goPage('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-right">
+    <button class="login-btn" id="nav-login-btn" onclick="openLoginModal()">Sign In</button>
+    <div class="user-pill" id="user-pill" onclick="toggleUserMenu()">
+      <div class="user-avatar" id="user-avatar-letter">U</div>
+      <div class="user-pill-info">
+        <div class="user-pill-name" id="user-pill-name">User</div>
+        <div class="user-pill-stats">
+          <span class="streak-badge" id="pill-streak">🔥 0</span>
+          <span class="xp-badge" id="pill-xp">⭐ 0 XP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ LOGIN MODAL ══ -->
+<div class="modal-overlay" id="login-overlay" onclick="closeLoginModal(event)">
+  <div class="login-modal">
+    <div class="modal-header">
+      <h2>Welcome to English Edge ✨</h2>
+      <p>Start your English journey today</p>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchModalTab('login')">Sign In</button>
+      <button class="modal-tab" onclick="switchModalTab('signup')">Sign Up</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-panel active" id="modal-panel-login">
+        <div class="field"><label>Email</label><input type="email" id="login-email" placeholder="you@example.com"/></div>
+        <div class="field"><label>Password</label><input type="password" id="login-pass" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+        <button class="btn-submit" onclick="doLogin()">Sign In</button>
+        <div class="modal-footer">Forgot password? <a href="#" style="color:var(--rose)">Reset it</a></div>
+      </div>
+      <div class="modal-panel" id="modal-panel-signup">
+        <div class="field"><label>Full Name</label><input type="text" id="signup-name" placeholder="Your name"/></div>
+        <div class="field"><label>Email</label><input type="email" id="signup-email" placeholder="you@example.com"/></div>
+        <div class="field"><label>Password</label><input type="password" id="signup-pass" placeholder="Create a password" onkeydown="if(event.key==='Enter')doSignup()"/></div>
+        <button class="btn-submit" onclick="doSignup()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SETTINGS MODAL ══ -->
+<div class="settings-overlay" id="settings-overlay" onclick="closeSettings(event)">
+  <div class="settings-modal">
+    <div class="settings-header">
+      <h3>⚙️ Timer Settings</h3>
+      <button class="btn-close" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="settings-body">
+      <div class="settings-row">
+        <label>🍅 Pomodoro — <span id="sv-pomodoro">25</span> min</label>
+        <div class="settings-input-row">
+          <input type="range" min="5" max="60" value="25" id="si-pomodoro" oninput="updateSettingVal('pomodoro',this.value)"/>
+          <div class="settings-val" id="sd-pomodoro">25</div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label>☕ Short Break — <span id="sv-short">5</span> min</label>
+        <div class="settings-input-row">
+          <input type="range" min="1" max="30" value="5" id="si-short" oninput="updateSettingVal('short',this.value)"/>
+          <div class="settings-val" id="sd-short">5</div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label>🛋️ Long Break — <span id="sv-long">15</span> min</label>
+        <div class="settings-input-row">
+          <input type="range" min="5" max="60" value="15" id="si-long" oninput="updateSettingVal('long',this.value)"/>
+          <div class="settings-val" id="sd-long">15</div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label>🧠 Deep Study — <span id="sv-deep">50</span> min</label>
+        <div class="settings-input-row">
+          <input type="range" min="20" max="120" value="50" id="si-deep" oninput="updateSettingVal('deep',this.value)"/>
+          <div class="settings-val" id="sd-deep">50</div>
+        </div>
+      </div>
+      <button class="btn-save-settings" onclick="saveSettings()">Save & Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ASSESSMENT MODAL ══ -->
+<div class="assessment-modal" id="assessment-modal">
+  <div class="assessment-box">
+    <div class="assessment-header">
+      <h3>Level Assessment Quiz</h3>
+      <p>Answer 6 quick questions to find your best starting level.</p>
+    </div>
+    <div class="assessment-body">
+      <div class="assess-progress"><div class="assess-fill" id="assess-fill" style="width:0%"></div></div>
+      <div class="assess-q" id="assess-q"></div>
+      <div class="assess-opts" id="assess-opts"></div>
+      <div id="assess-result" style="display:none;text-align:center;padding:1rem 0">
+        <div style="font-size:36px;margin-bottom:.5rem" id="assess-emoji"></div>
+        <div style="font-size:18px;font-weight:700;margin-bottom:.3rem" id="assess-level-name"></div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:1rem" id="assess-desc"></div>
+        <button class="btn-primary" onclick="applyAssessLevel()">Start at this level</button>
+        <button class="btn-outline" style="margin-left:8px" onclick="closeAssessment()">Choose manually</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGES ══════════════════════════════════ -->
+
+<!-- ── HOME ── -->
+<div class="page" id="page-library"><iframe id="lib-frame" title="Edge Library" style="display:block;width:100%;height:80vh;height:80dvh;border:0"></iframe></div>
+<div class="page active" id="page-home">
+  <div class="hero">
+    <span class="hero-icon">🌟</span>
+    <h1>Master <em>English</em>,<br/>Open the World</h1>
+    <p>A complete, structured path from the very first letter to advanced fluency — with interactive lessons, smart quizzes, and a focused study dashboard.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goPage('lessons')">Start Learning</button>
+      <button class="btn-outline" onclick="openAssessment()">Find My Level ✦</button>
+    </div>
+  </div>
+
+  <!-- Level Selector -->
+  <div class="level-detect-wrap">
+    <h3>Your Current Level</h3>
+    <p>Select your level below — or use the auto-detect quiz to find where you belong.</p>
+    <div class="level-selector" id="level-selector">
+      <button class="level-sel-btn starter-sel selected" onclick="selectLevel('starter',this)">🌱 Starter</button>
+      <button class="level-sel-btn a1-sel" onclick="selectLevel('a1',this)">☀️ A1 Beginner</button>
+      <button class="level-sel-btn a2-sel" onclick="selectLevel('a2',this)">🌤️ A2 Elementary</button>
+      <button class="level-sel-btn b1-sel" onclick="selectLevel('b1',this)">⛅ B1 Intermediate</button>
+      <button class="level-sel-btn b2-sel" onclick="selectLevel('b2',this)">🌬️ B2 Upper-Intermediate</button>
+      <button class="level-sel-btn c1-sel" onclick="selectLevel('c1',this)">🌪️ C1 Advanced</button>
+      <button class="level-sel-btn c2-sel" onclick="selectLevel('c2',this)">⚡ C2 Proficient</button>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num">26</div><div class="lbl">Letters</div></div>
+    <div class="stat"><div class="num">7</div><div class="lbl">Levels</div></div>
+    <div class="stat"><div class="num">42</div><div class="lbl">Lessons</div></div>
+    <div class="stat"><div class="num">300+</div><div class="lbl">Vocabulary</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Quiz Types</div></div>
+  </div>
+
+  <p class="section-title">Explore the Course</p>
+  <div class="grid3">
+    <div class="card" onclick="goPage('alphabet')">
+      <span class="card-emoji">🔡</span>
+      <span class="badge starter">Starter</span>
+      <h3>The Alphabet</h3>
+      <p>Master all 26 letters, their sounds, phonetics, and example words from A to Z.</p>
+    </div>
+    <div class="card" onclick="goPage('lessons')">
+      <span class="card-emoji">📖</span>
+      <span class="badge a1">A1 – C2</span>
+      <h3>Structured Lessons</h3>
+      <p>Level-based lessons covering vocabulary, reading, listening, and writing skills.</p>
+    </div>
+    <div class="card" onclick="goPage('grammar')">
+      <span class="card-emoji">📐</span>
+      <span class="badge a2">Grammar</span>
+      <h3>Grammar Guide</h3>
+      <p>Clear explanations of English grammar rules with real examples at every level.</p>
+    </div>
+    <div class="card" onclick="goPage('vocab')">
+      <span class="card-emoji">📚</span>
+      <span class="badge b1">Vocabulary</span>
+      <h3>Word Database</h3>
+      <p>300+ words searchable by level, category, and alphabetical order with examples.</p>
+    </div>
+    <div class="card" onclick="goPage('quiz')">
+      <span class="card-emoji">🎯</span>
+      <span class="badge pink">Quiz</span>
+      <h3>Practice Quizzes</h3>
+      <p>Test yourself with multiple-choice quizzes: definitions, synonyms, and fill-in-the-blank.</p>
+    </div>
+    <div class="card" onclick="goPage('reading')">
+      <span class="card-emoji">📰</span>
+      <span class="badge b1">Reading</span>
+      <h3>Reading Comprehension</h3>
+      <p>Read graded passages from Starter to C1 and answer comprehension questions to earn XP.</p>
+    </div>
+    <div class="card" onclick="goPage('dashboard')">
+      <span class="card-emoji">⏱️</span>
+      <span class="badge b2">Dashboard</span>
+      <h3>Study Dashboard</h3>
+      <p>Pomodoro timer, streak tracking, daily goals, and full study session analytics.</p>
+    </div>
+  </div>
+
+  <p class="section-title">Level Roadmap</p>
+  <p class="section-sub">A structured progression from absolute beginner to professional proficiency.</p>
+  <div class="grid3">
+    <div class="card"><span class="card-emoji">🌱</span><span class="badge starter">STARTER</span><h3>The Alphabet</h3><p>Letters, sounds, phonetics, basic greetings, numbers 1–10.</p></div>
+    <div class="card"><span class="card-emoji">☀️</span><span class="badge a1">A1</span><h3>Beginner</h3><p>Introduce yourself, ask simple questions, common everyday words.</p></div>
+    <div class="card"><span class="card-emoji">🌤️</span><span class="badge a2">A2</span><h3>Elementary</h3><p>Describe experiences, express opinions, talk about routines and plans.</p></div>
+    <div class="card"><span class="card-emoji">⛅</span><span class="badge b1">B1</span><h3>Intermediate</h3><p>Handle most travel situations, write simple connected text, discuss familiar topics.</p></div>
+    <div class="card"><span class="card-emoji">🌬️</span><span class="badge b2">B2</span><h3>Upper-Intermediate</h3><p>Interact fluently, write clear detailed text, understand complex ideas.</p></div>
+    <div class="card"><span class="card-emoji">🌪️</span><span class="badge c1">C1</span><h3>Advanced</h3><p>Express spontaneously, use language flexibly, produce well-structured complex text.</p></div>
+  </div>
+</div>
+
+<!-- ── ALPHABET ── -->
+<div class="page" id="page-alphabet">
+  <p class="section-title">The English Alphabet</p>
+  <p class="section-sub">Click any letter to see its phonetics, IPA notation, and example words.</p>
+  <div class="tab-row" id="alpha-tabs">
+    <button class="tab-btn active" onclick="switchAlphaView('upper',this)">Uppercase (A–Z)</button>
+    <button class="tab-btn" onclick="switchAlphaView('lower',this)">Lowercase (a–z)</button>
+    <button class="tab-btn" onclick="switchAlphaView('vowels',this)">Vowels Only</button>
+    <button class="tab-btn" onclick="switchAlphaView('consonants',this)">Consonants Only</button>
+  </div>
+  <div class="alpha-grid" id="alpha-grid"></div>
+  <div class="alpha-detail" id="alpha-detail">
+    <div style="display:flex;align-items:flex-end;gap:10px;margin-bottom:1rem">
+      <span class="alpha-big" id="ad-big"></span>
+      <span class="alpha-upper" id="ad-lower"></span>
+      <span class="alpha-ipa" id="ad-ipa"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+      <div class="alpha-word">
+        <div class="word" id="ad-w1"></div>
+        <div class="def" id="ad-d1"></div>
+      </div>
+      <div class="alpha-word">
+        <div class="word" id="ad-w2"></div>
+        <div class="def" id="ad-d2"></div>
+      </div>
+      <div class="alpha-word">
+        <div class="word" id="ad-w3"></div>
+        <div class="def" id="ad-d3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LESSONS ── -->
+<div class="page" id="page-lessons">
+  <p class="section-title">Lessons</p>
+  <p class="section-sub">Choose your level and work through the structured curriculum step by step.</p>
+  <div class="tab-row" id="lesson-tabs"></div>
+  <div id="lesson-list"></div>
+  <div class="progress-wrap">
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:500">
+      <span>Level Progress</span>
+      <span id="lesson-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="lesson-progress" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- ── GRAMMAR ── -->
+<div class="page" id="page-grammar">
+  <p class="section-title">Grammar Guide</p>
+  <p class="section-sub">Essential English grammar rules with clear explanations and real examples.</p>
+  <div class="tab-row" id="grammar-tabs"></div>
+  <div id="grammar-list"></div>
+</div>
+
+<!-- ── VOCABULARY ── -->
+<div class="page" id="page-vocab">
+  <p class="section-title">Vocabulary Database</p>
+  <p class="section-sub">Search and filter 300+ words. Click any word for full details.</p>
+  <div class="vocab-search-wrap">
+    <input class="vocab-search" type="text" id="vocab-search" placeholder="🔍 Search words, definitions…" oninput="filterVocab()"/>
+    <div class="sort-btns">
+      <button class="sort-btn active" onclick="sortVocab('default',this)">Default</button>
+      <button class="sort-btn" onclick="sortVocab('az',this)">A → Z</button>
+      <button class="sort-btn" onclick="sortVocab('za',this)">Z → A</button>
+      <button class="sort-btn" onclick="sortVocab('level',this)">By Level</button>
+    </div>
+  </div>
+  <div class="tab-row" id="vocab-cat-tabs"></div>
+  <div class="vocab-count" id="vocab-count"></div>
+  <div id="vocab-list"></div>
+</div>
+
+<!-- ── QUIZ ── -->
+<div class="page" id="page-quiz">
+  <div class="quiz-wrap">
+    <p class="section-title" style="text-align:center">Practice Quiz</p>
+    <div class="quiz-stats-bar">
+      <div class="q-stat"><div class="q-val" id="q-score">0</div><div class="q-key">Score</div></div>
+      <div class="q-stat"><div class="q-val" id="q-streak">0</div><div class="q-key">Streak 🔥</div></div>
+      <div class="q-stat"><div class="q-val" id="q-total">0</div><div class="q-key">Total</div></div>
+      <div class="q-stat"><div class="q-val" id="q-acc">—</div><div class="q-key">Accuracy</div></div>
+    </div>
+    <div class="tab-row" style="margin-bottom:.75rem">
+      <span style="font-size:12px;color:var(--text2);align-self:center;margin-right:4px">Level:</span>
+    </div>
+    <div class="level-btns" id="level-btns"></div>
+    <div class="tab-row">
+      <span style="font-size:12px;color:var(--text2);align-self:center;margin-right:4px">Type:</span>
+    </div>
+    <div class="tab-row" id="type-btns" style="margin-bottom:1.25rem"></div>
+    <div class="quiz-card">
+      <div class="quiz-hint" id="quiz-hint">What does this word mean?</div>
+      <span class="quiz-char" id="quiz-char">—</span>
+      <div class="quiz-sub" id="quiz-sub"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div class="page" id="page-dashboard">
+  <p class="section-title">Study Dashboard</p>
+
+  <!-- Timer -->
+  <div class="timer-section">
+    <div class="timer-header">
+      <h2>Study Timer</h2>
+      <button class="settings-gear" onclick="openSettings()">⚙️ Timer Settings</button>
+    </div>
+    <div class="timer-modes" id="timer-modes">
+      <button class="timer-mode-btn active" onclick="setTimerMode('pomodoro',this)">🍅 Pomodoro</button>
+      <button class="timer-mode-btn" onclick="setTimerMode('short',this)">☕ Short Break</button>
+      <button class="timer-mode-btn" onclick="setTimerMode('long',this)">🛋️ Long Break</button>
+      <button class="timer-mode-btn" onclick="setTimerMode('deep',this)">🧠 Deep Study</button>
+    </div>
+    <div class="timer-body">
+      <div class="timer-ring-wrap">
+        <svg class="timer-svg" width="200" height="200" viewBox="0 0 200 200">
+          <circle class="timer-track" cx="100" cy="100" r="85"/>
+          <circle class="timer-progress" id="timer-ring" cx="100" cy="100" r="85"/>
+        </svg>
+        <div class="timer-center">
+          <div class="timer-time" id="timer-display">25:00</div>
+          <div class="timer-mode-label" id="timer-mode-label">POMODORO</div>
+        </div>
+      </div>
+      <div class="timer-sessions" id="session-dots">
+        <div class="session-dot"></div>
+        <div class="session-dot"></div>
+        <div class="session-dot"></div>
+        <div class="session-dot"></div>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-reset" onclick="resetTimer()">↺ Reset</button>
+        <button class="timer-start" id="timer-start-btn" onclick="toggleTimer()">▶ Start</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- Streak -->
+    <div class="dash-card">
+      <h3><div class="icon icon-amber">🔥</div> Study Streak</h3>
+      <div style="text-align:center;margin:.5rem 0">
+        <div style="font-size:48px;font-weight:700;color:var(--amber)" id="streak-big">0</div>
+        <div style="font-size:12px;color:var(--text2)">day streak</div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:.5rem">This week:</div>
+      <div class="week-row" id="week-row"></div>
+    </div>
+
+    <!-- XP Progress -->
+    <div class="dash-card">
+      <h3><div class="icon icon-violet">⭐</div> XP & Progress</h3>
+      <div style="text-align:center;margin:.5rem 0 1rem">
+        <div style="font-size:42px;font-weight:700;color:var(--violet)" id="xp-big">0</div>
+        <div style="font-size:12px;color:var(--text2)">total XP earned</div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-label">Daily Goal</div>
+        <div class="goal-bar"><div class="goal-fill" id="daily-fill" style="width:0%"></div></div>
+        <div class="goal-val" id="daily-val">0/50 XP</div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-label">Weekly Goal</div>
+        <div class="goal-bar"><div class="goal-fill" id="weekly-fill" style="width:0%"></div></div>
+        <div class="goal-val" id="weekly-val">0/300 XP</div>
+      </div>
+    </div>
+
+    <!-- Sessions Today -->
+    <div class="dash-card">
+      <h3><div class="icon icon-teal">📊</div> Today's Sessions</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="text-align:center;background:var(--teal-light);border-radius:var(--radius);padding:.75rem">
+          <div style="font-size:24px;font-weight:700;color:var(--teal)" id="sessions-done">0</div>
+          <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em">Sessions</div>
+        </div>
+        <div style="text-align:center;background:var(--rose-light);border-radius:var(--radius);padding:.75rem">
+          <div style="font-size:24px;font-weight:700;color:var(--rose)" id="minutes-done">0</div>
+          <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em">Minutes</div>
+        </div>
+        <div style="text-align:center;background:var(--violet-light);border-radius:var(--radius);padding:.75rem">
+          <div style="font-size:24px;font-weight:700;color:var(--violet)" id="quizzes-done">0</div>
+          <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em">Quizzes</div>
+        </div>
+        <div style="text-align:center;background:var(--amber-light);border-radius:var(--radius);padding:.75rem">
+          <div style="font-size:24px;font-weight:700;color:var(--amber)" id="words-done">0</div>
+          <div style="font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.04em">New Words</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Overview -->
+    <div class="dash-card">
+      <h3><div class="icon icon-rose">🎯</div> Level Overview</h3>
+      <div id="level-overview-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── READING ── -->
+<div class="page" id="page-reading">
+  <p class="section-title">Reading Comprehension</p>
+  <p class="section-sub">Read a passage, then answer the questions below. Earn XP for every correct answer!</p>
+
+  <!-- Level tabs -->
+  <div class="tab-row" id="reading-level-tabs"></div>
+
+  <!-- Passage card -->
+  <div id="reading-passage-wrap" style="margin-bottom:1.25rem"></div>
+
+  <!-- Questions -->
+  <div id="reading-questions-wrap"></div>
+
+  <!-- Result banner -->
+  <div id="reading-result" style="display:none;margin-top:1.25rem"></div>
+
+  <!-- Nav buttons -->
+  <div style="display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap" id="reading-nav-btns"></div>
+</div>
+
+<!-- ── SYLLABUS (multi-page) ── -->
+<div class="page" id="page-syllabus">
+
+  <!-- BREADCRUMB -->
+  <div class="syl-breadcrumb" id="syl-breadcrumb">
+    <span class="bc-cur">📋 Full Syllabus</span>
+  </div>
+
+  <!-- ── INDEX page ── -->
+  <div class="syl-page active" id="syl-index">
+    <p class="section-title" style="margin-bottom:.35rem">Full CEFR Syllabus</p>
+    <p class="section-sub" style="margin-bottom:1.25rem">Seven complete levels from Starter to C2 — click any level to explore its grammar, vocabulary, pronunciation, and skills. Linked topics jump directly to the Grammar or Vocabulary sections.</p>
+
+    <div class="syl-search-bar">
+      <input class="syl-search" type="text" id="syl-search-input" placeholder="Search topics, grammar rules, vocabulary…" oninput="sylSearch(this.value)"/>
+      <div class="syl-ctrl-btns">
+        <button class="syl-ctrl-btn" onclick="sylFilterSection('all',this)">All</button>
+        <button class="syl-ctrl-btn" onclick="sylFilterSection('grammar',this)">Grammar</button>
+        <button class="syl-ctrl-btn" onclick="sylFilterSection('vocab',this)">Vocabulary</button>
+        <button class="syl-ctrl-btn" onclick="sylFilterSection('skills',this)">Skills</button>
+      </div>
+    </div>
+
+    <!-- Search results panel (hidden by default) -->
+    <div id="syl-search-results" style="display:none;margin-bottom:1.5rem">
+      <div class="syl-panel-heading">🔍 Search Results</div>
+      <div id="syl-results-list"></div>
+    </div>
+
+    <div class="syl-level-grid" id="syl-level-cards"></div>
+  </div>
+
+  <!-- ── LEVEL DETAIL page ── -->
+  <div class="syl-page" id="syl-detail">
+    <div class="syl-detail-hero" id="syl-detail-hero"></div>
+    <div class="syl-section-tabs" id="syl-section-tabs"></div>
+    <div id="syl-section-panels"></div>
+  </div>
+
+</div>
+
+<!-- ── PRONUNCIATION ── -->
+<div class="page" id="page-pronunciation">
+  <p class="section-title">🔊 Pronunciation</p>
+  <p class="section-sub">Master the 44 sounds of English — vowels, consonants, and tricky minimal pairs.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:1.5rem">
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🗣️</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Vowel Sounds</div>
+      <div style="font-size:12px;color:var(--text2)">Short & long vowels: /æ/ /iː/ /ɒ/ /uː/ and more</div>
+      <span class="badge a1" style="margin-top:.6rem;display:inline-block">12 sounds</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">💨</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Consonant Sounds</div>
+      <div style="font-size:12px;color:var(--text2)">Stops, fricatives, affricates — /θ/ /ð/ /ʃ/ /tʃ/</div>
+      <span class="badge a2" style="margin-top:.6rem;display:inline-block">24 sounds</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🔀</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Minimal Pairs</div>
+      <div style="font-size:12px;color:var(--text2)">ship/sheep · bit/beat · live/leave</div>
+      <span class="badge b1" style="margin-top:.6rem;display:inline-block">B1+</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🎵</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Word Stress</div>
+      <div style="font-size:12px;color:var(--text2)">PHOtograph · phoTOgraphy · photoGRAPHic</div>
+      <span class="badge b1" style="margin-top:.6rem;display:inline-block">B1+</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🌊</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Connected Speech</div>
+      <div style="font-size:12px;color:var(--text2)">Linking, elision, assimilation in natural speech</div>
+      <span class="badge b2" style="margin-top:.6rem;display:inline-block">B2+</span>
+    </div>
+    <div class="card" style="text-align:center;padding:1.2rem" onclick="">
+      <div style="font-size:32px;margin-bottom:.5rem">🎙️</div>
+      <div style="font-weight:700;margin-bottom:.25rem">Intonation Patterns</div>
+      <div style="font-size:12px;color:var(--text2)">Rising, falling, and fall-rise tones in sentences</div>
+      <span class="badge b2" style="margin-top:.6rem;display:inline-block">B2+</span>
+    </div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;text-align:center;color:var(--text2);font-size:13px">
+    🚧 Interactive audio exercises coming soon — check back for phoneme drills and listening comparisons!
+  </div>
+</div>
+
+<!-- ── LISTENING ── -->
+<div class="page" id="page-listening">
+  <p class="section-title">🎧 Listening</p>
+  <p class="section-sub">Train your ear with graded audio — dialogues, lectures, and real-world scenarios.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:1.5rem">
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">🛒</div>
+        <div><div style="font-weight:700;font-size:13px">At the Supermarket</div><span class="badge starter">Starter</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">A short conversation between a shopper and a cashier. Focus on numbers, greetings, and everyday nouns.</div>
+    </div>
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">☎️</div>
+        <div><div style="font-weight:700;font-size:13px">Phone Booking</div><span class="badge a1">A1</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">Calling a restaurant to make a reservation. Practise listening for times, names, and numbers.</div>
+    </div>
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">🎙️</div>
+        <div><div style="font-weight:700;font-size:13px">News Bulletin</div><span class="badge b1">B1</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">A 90-second radio news segment with comprehension questions on main ideas and supporting details.</div>
+    </div>
+    <div class="card" style="padding:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
+        <div style="font-size:28px">🎓</div>
+        <div><div style="font-weight:700;font-size:13px">Academic Lecture</div><span class="badge b2">B2</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.7">Extract from a university lecture on psychology. Note-taking and inference questions included.</div>
+    </div>
+  </div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;text-align:center;color:var(--text2);font-size:13px">
+    🚧 Audio player and transcripts coming soon — all tracks will include speed control and vocabulary tooltips!
+  </div>
+</div>
+
+<!-- ── SMART NOTES ── -->
+<div class="page" id="page-notes">
+  <p class="section-title">📝 Smart Notes</p>
+  <p class="section-sub">Your personal study notebook — jot down words, rules, and examples as you learn.</p>
+  <div id="notes-list" style="margin-bottom:1rem"></div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+    <div style="font-size:13px;font-weight:600;margin-bottom:.75rem;color:var(--text2)">➕ Add a note</div>
+    <input type="text" id="note-title-inp" placeholder="Title (e.g. Phrasal Verbs)" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;margin-bottom:8px;outline:none"/>
+    <textarea id="note-body-inp" placeholder="Your note here…" rows="4" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;resize:vertical;outline:none;line-height:1.6"></textarea>
+    <button class="btn-primary" style="margin-top:8px" onclick="addNote()">Save Note</button>
+  </div>
+</div>
+
+<!-- ── SRS REVIEW ── -->
+<div class="page" id="page-srs">
+  <p class="section-title">⭐ SRS Review</p>
+  <p class="section-sub">Spaced Repetition System — review the words due today to lock them into long-term memory.</p>
+  <div id="srs-card-wrap" style="max-width:520px;margin:0 auto"></div>
+</div>
+
+<!-- ── MY GOALS ── -->
+<div class="page" id="page-goals">
+  <p class="section-title">🎯 My Goals</p>
+  <p class="section-sub">Set weekly targets and track your progress — staying focused makes you 3× more likely to succeed.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:1.5rem" id="goals-grid"></div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+    <div style="font-size:13px;font-weight:600;margin-bottom:.75rem">➕ Add a Goal</div>
+    <input type="text" id="goal-inp" placeholder="e.g. Learn 50 new words this week" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text);font-size:13px;outline:none"/>
+    <button class="btn-primary" style="margin-top:8px" onclick="addGoal()">Add Goal</button>
+  </div>
+</div>
+
+<!-- ── COMMUNITY CHAT ── -->
+<div class="page" id="page-community">
+  <p class="section-title">💬 Community Chat</p>
+  <p class="section-sub">Practice English with other learners — ask questions, share tips, and encourage each other!</p>
+  <div id="chat-messages" style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem;height:340px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:10px"></div>
+  <div style="display:flex;gap:8px">
+    <input type="text" id="chat-inp" placeholder="Type a message… (press Enter to send)" style="flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--text);font-size:13px;outline:none" onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="btn-primary" onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<!-- ── PROFILE ── -->
+<div class="page" id="page-profile">
+  <p class="section-title">👤 Profile</p>
+  <p class="section-sub">Your learning identity — stats, achievements, and account details.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center">
+      <div id="profile-avatar" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#B02050);border:3px solid var(--rose-mid);display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;font-weight:700;margin:0 auto 1rem">?</div>
+      <div id="profile-name" style="font-size:17px;font-weight:700;margin-bottom:3px">Guest</div>
+      <div id="profile-email" style="font-size:12px;color:var(--text2);margin-bottom:1rem">Not signed in</div>
+      <button class="btn-outline" style="font-size:12px;padding:7px 18px" onclick="openLoginModal()">Sign In / Up</button>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+      <div style="font-size:13px;font-weight:700;margin-bottom:1rem;color:var(--text2)">📊 Your Stats</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--amber)" id="profile-streak">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Day Streak 🔥</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--violet)" id="profile-xp">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Total XP ⭐</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--teal)" id="profile-words">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Words Learnt 📚</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--radius-sm);padding:.8rem;text-align:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--rose-dark)" id="profile-quizzes">0</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px">Quizzes Done 🎯</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem">
+      <div style="font-size:13px;font-weight:700;margin-bottom:1rem;color:var(--text2)">🏆 Achievements</div>
+      <div id="achievements-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+</div>
+
+  </div><!-- end #pages-wrap -->
+</div><!-- end #main-wrap -->
+
+<!-- ══════════════════════════════════ SCRIPTS ══════════════════════════════════ -->
+<script src="data/lessons.js"></script>
+
+<script src="js/app.js"></script>
+<script src="data/library.js"></script>
+<script src="js/pro.js"></script>
+
+
+
+</body>
+</html>
